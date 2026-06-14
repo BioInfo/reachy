@@ -50,12 +50,14 @@ export function AboutContent() {
               Justin Johnson
             </h2>
             <p className="text-[var(--text-secondary)] leading-relaxed mb-4">
-              Executive Director of Oncology Data Science at AstraZeneca. I spend my days building
-              AI/ML systems for cancer research and my nights building robots with Claude Code.
+              I built and led an AI Center of Excellence at a Fortune 500 pharmaceutical company, and
+              now lead Applied Data and AI in R&amp;D at an AI-driven biotech. I spend my days building
+              AI systems and my nights building robots with Claude Code.
             </p>
             <p className="text-[var(--text-secondary)] leading-relaxed">
-              Background in genomics, computational biology, and data platforms. I build things to
-              understand them, not just to ship them.
+              I write the Run Data Run newsletter and the AIXplore technical blog, with a background in
+              genomics, computational biology, and data platforms. I build things to understand them,
+              not just to ship them.
             </p>
           </div>
         </div>

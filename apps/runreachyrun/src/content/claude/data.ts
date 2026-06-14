@@ -1,4 +1,4 @@
-// Auto-generated from sessions — Last synced: 2026-06-14T02:19:10.413Z
+// Auto-generated from sessions — Last synced: 2026-06-14T02:26:15.019Z
 // Run: npm run sync-devlog
 
 export interface ClaudeSession {
@@ -14,6 +14,22 @@ export interface ClaudeSession {
 }
 
 export const claudeSessions: ClaudeSession[] = [
+  {
+    id: "hey-reachy",
+    date: "2026-06-13",
+    goal: "Echo Grows Up and Becomes Hey, Reachy",
+    outcome: "in-progress",
+    summary: "Echo started as a companion-platform idea with a lot of surface area: memory, proactive behaviors, a model picker. Picking it back up, I wanted the opposite. One thing, done well: talk to the robot and the robot talks back, out loud. So I rebuilt it as a voice app and renamed it to what you actually say to it, Hey, Reachy. The loop is wake word, then listen, transcribe, think, speak, with a calm head-nod while it speaks. It keeps listening for a few seconds after a reply so a back-and-forth needs no fresh wake. Published as a clean Hugging Face Space and built on the same shared layer as Focus Guardian and DJ Reactor.",
+    learnings: ["Renamed the app end to end - Package `echo` became `hey_reachy`, class `ReachyMiniHeyReachy`, entry point and installed-app name updated, env vars moved to `HEY_REACHY_*` with the old `ECHO_*` kept as legacy aliases so existing config keeps working. 46 tests green after the rename.", "Quarantined the v1 build - The old companion platform (gradio UI, SQLite memory, proactive engine) moved into `legacy_v1/`, kept for salvage but out of the shipped package, so the public app is pure v2.", "Wrote the v2 packaging - New pyproject and requirements for the voice runtime, a README with the Hugging Face Space header, and a Signal-aesthetic landing page whose signature is a listening-pulse waveform over a live transcript card.", "Published to Hugging Face - Built a clean bundle (package plus the shared voice and brain layers), wheel-gated it, scrubbed it, and shipped the Space at RyeCatcher/hey_reachy."],
+  },
+  {
+    id: "back-online",
+    date: "2026-06-12",
+    goal: "Reachy Comes Back Online",
+    outcome: "in-progress",
+    summary: "The Reachy Mini sat quiet for about six months while other projects ate the calendar. This session plugged it back in and brought it current. The SDK had moved six minor versions, from 1.2.3 to 1.8.1, and I expected the pain to be there. It mostly was not. One upgrade and the daemon came up clean, all nine motors configured on the first try, and all three apps still built against the new SDK with no code changes.",
+    learnings: ["Upgraded the SDK 1.2.3 to 1.8.1 - One `pip install -U` and the daemon came up on the new version, all nine motors found and configured, robot woke up on its own.", "Verified the three shipped apps survive the jump - Focus Guardian, DJ Reactor, and Echo all build against 1.8.1 unchanged; they lean on stable core APIs (`goto_target`, `create_head_pose`) that kept identical signatures across the gap.", "Ran Focus Guardian live on hardware - Started from the dashboard, drove the robot, stopped clean.", "Diagnosed the gstreamer red herring - A wall of `libpython` warnings at startup looked alarming but is cosmetic; one optional binding fails to load and audio, playback, and WebRTC all come up fine."],
+  },
   {
     id: "echo-voice-animations",
     date: "2025-12-24",

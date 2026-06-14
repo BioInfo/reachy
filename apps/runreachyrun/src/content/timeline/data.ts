@@ -1,8 +1,30 @@
 import { TimelineNode } from "@/types";
 
-// Auto-generated from devlog — Last synced: 2026-06-14T02:19:10.409Z
+// Auto-generated from devlog — Last synced: 2026-06-14T02:26:15.013Z
 // Run: npm run sync-devlog
 export const timelineData: TimelineNode[] = [
+  {
+    id: "echo-grows-up-and-becomes-hey-reachy-20260613",
+    date: "2026-06-13",
+    title: "Echo Grows Up and Becomes Hey, Reachy",
+    type: "session",
+    summary: "Echo started as a companion-platform idea with a lot of surface area: memory, proactive behaviors, a model picker. Picking it back up, I wanted the opposite. One thing, done well: talk to the robot and the robot talks back, out loud. So I rebuilt it as a voice app and renamed it to what you actually say to it, Hey, Reachy. The loop is wake word, then listen, transcribe, think, speak, with a calm head-nod while it speaks. It keeps listening for a few seconds after a reply so a back-and-forth needs no fresh wake. Published as a clean Hugging Face Space and built on the same shared layer as Focus Guardian and DJ Reactor.",
+    content: {
+      journal: "Renamed the app end to end; Quarantined the v1 build; Wrote the v2 packaging; Published to Hugging Face; Updated the site",
+    },
+    tags: ["hardware", "software", "audio", "focus-guardian", "dj-reactor", "echo"],
+  },
+  {
+    id: "reachy-comes-back-online-20260612",
+    date: "2026-06-12",
+    title: "Reachy Comes Back Online",
+    type: "breakthrough",
+    summary: "The Reachy Mini sat quiet for about six months while other projects ate the calendar. This session plugged it back in and brought it current. The SDK had moved six minor versions, from 1.2.3 to 1.8.1, and I expected the pain to be there. It mostly was not. One upgrade and the daemon came up clean, all nine motors configured on the first try, and all three apps still built against the new SDK with no code changes.",
+    content: {
+      journal: "Upgraded the SDK 1.2.3 to 1.8.1; Verified the three shipped apps survive the jump; Ran Focus Guardian live on hardware; Diagnosed the gstreamer red herring",
+    },
+    tags: ["hardware", "software", "claude-code", "infrastructure"],
+  },
   {
     id: "echo-voice-animation-overhaul-20251224",
     date: "2025-12-24",
