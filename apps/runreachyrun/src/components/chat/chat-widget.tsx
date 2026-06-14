@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useMemo } from "react";
+import React, { useState, useRef, useEffect } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   MessageCircle,
@@ -317,228 +319,105 @@ export function ChatWidget() {
 }
 
 /**
- * Render markdown content with proper formatting
+ * Render markdown (GFM) with styling that matches the Signal theme.
+ * Tables, code fences, blockquotes, lists, headings all supported.
  */
 function MarkdownContent({ content }: { content: string }) {
-  const elements = useMemo(() => parseMarkdown(content), [content]);
-  return <>{elements}</>;
-}
-
-function parseMarkdown(text: string): React.ReactNode[] {
-  const lines = text.split("\n");
-  const elements: React.ReactNode[] = [];
-  let key = 0;
-  let inList = false;
-  let listItems: React.ReactNode[] = [];
-  let listType: "ul" | "ol" = "ul";
-
-  const flushList = () => {
-    if (listItems.length > 0) {
-      const ListTag = listType;
-      elements.push(
-        <ListTag
-          key={key++}
-          className={`my-2 space-y-1 ${listType === "ol" ? "list-decimal" : "list-disc"} list-inside text-[var(--text-secondary)]`}
-        >
-          {listItems}
-        </ListTag>
-      );
-      listItems = [];
-      inList = false;
-    }
-  };
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-
-    // Bullet list
-    if (line.match(/^[\*\-]\s+/)) {
-      if (!inList || listType !== "ul") {
-        flushList();
-        inList = true;
-        listType = "ul";
-      }
-      listItems.push(
-        <li key={key++} className="text-[var(--text-secondary)]">
-          {formatInline(line.replace(/^[\*\-]\s+/, ""))}
-        </li>
-      );
-      continue;
-    }
-
-    // Numbered list
-    if (line.match(/^\d+\.\s+/)) {
-      if (!inList || listType !== "ol") {
-        flushList();
-        inList = true;
-        listType = "ol";
-      }
-      listItems.push(
-        <li key={key++} className="text-[var(--text-secondary)]">
-          {formatInline(line.replace(/^\d+\.\s+/, ""))}
-        </li>
-      );
-      continue;
-    }
-
-    // Not a list item, flush any pending list
-    flushList();
-
-    // Empty line
-    if (!line.trim()) {
-      continue;
-    }
-
-    // Headers
-    if (line.startsWith("### ")) {
-      elements.push(
-        <h4
-          key={key++}
-          className="font-semibold text-[var(--text-primary)] mt-3 mb-1"
-        >
-          {line.slice(4)}
-        </h4>
-      );
-      continue;
-    }
-
-    if (line.startsWith("## ")) {
-      elements.push(
-        <h3
-          key={key++}
-          className="font-semibold text-[var(--text-primary)] mt-3 mb-1"
-        >
-          {line.slice(3)}
-        </h3>
-      );
-      continue;
-    }
-
-    // Regular paragraph
-    elements.push(
-      <p key={key++} className="text-[var(--text-secondary)] mb-2 leading-relaxed">
-        {formatInline(line)}
-      </p>
-    );
-  }
-
-  // Flush any remaining list
-  flushList();
-
-  return elements;
-}
-
-function formatInline(text: string): React.ReactNode[] {
-  const result: React.ReactNode[] = [];
-  let remaining = text;
-  let key = 0;
-
-  while (remaining.length > 0) {
-    // Links: [text](url)
-    const linkMatch = remaining.match(/^\[([^\]]+)\]\(([^)]+)\)/);
-    if (linkMatch) {
-      const [full, linkText, url] = linkMatch;
-      const isExternal = url.startsWith("http");
-      result.push(
-        isExternal ? (
-          <a
-            key={key++}
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[var(--accent-cyan)] hover:underline inline-flex items-center gap-0.5"
-          >
-            {linkText}
-            <ExternalLink className="w-3 h-3" />
-          </a>
-        ) : (
-          <Link
-            key={key++}
-            href={url}
-            className="text-[var(--accent-cyan)] hover:underline"
-          >
-            {linkText}
-          </Link>
-        )
-      );
-      remaining = remaining.slice(full.length);
-      continue;
-    }
-
-    // URLs without markdown: https://...
-    const urlMatch = remaining.match(/^(https?:\/\/[^\s]+)/);
-    if (urlMatch) {
-      const [url] = urlMatch;
-      result.push(
-        <a
-          key={key++}
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[var(--accent-cyan)] hover:underline break-all inline-flex items-center gap-0.5"
-        >
-          {url.length > 40 ? url.slice(0, 40) + "..." : url}
-          <ExternalLink className="w-3 h-3" />
-        </a>
-      );
-      remaining = remaining.slice(url.length);
-      continue;
-    }
-
-    // Inline code: `code`
-    const codeMatch = remaining.match(/^`([^`]+)`/);
-    if (codeMatch) {
-      result.push(
-        <code
-          key={key++}
-          className="font-mono text-xs bg-[var(--bg-tertiary)] px-1.5 py-0.5 rounded text-[var(--accent-cyan)]"
-        >
-          {codeMatch[1]}
-        </code>
-      );
-      remaining = remaining.slice(codeMatch[0].length);
-      continue;
-    }
-
-    // Bold: **text** or __text__
-    const boldMatch = remaining.match(/^(\*\*|__)([^*_]+)\1/);
-    if (boldMatch) {
-      result.push(
-        <strong key={key++} className="font-semibold text-[var(--text-primary)]">
-          {boldMatch[2]}
-        </strong>
-      );
-      remaining = remaining.slice(boldMatch[0].length);
-      continue;
-    }
-
-    // Italic: *text* or _text_
-    const italicMatch = remaining.match(/^(\*|_)([^*_]+)\1/);
-    if (italicMatch) {
-      result.push(
-        <em key={key++} className="italic">
-          {italicMatch[2]}
-        </em>
-      );
-      remaining = remaining.slice(italicMatch[0].length);
-      continue;
-    }
-
-    // Plain text until next special character
-    const nextSpecial = remaining.search(/[\[`*_]|https?:\/\//);
-    if (nextSpecial === -1) {
-      result.push(remaining);
-      break;
-    } else if (nextSpecial === 0) {
-      result.push(remaining[0]);
-      remaining = remaining.slice(1);
-    } else {
-      result.push(remaining.slice(0, nextSpecial));
-      remaining = remaining.slice(nextSpecial);
-    }
-  }
-
-  return result;
+  return (
+    <div className="text-[var(--text-secondary)] leading-relaxed break-words">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          p: ({ children }) => (
+            <p className="mb-2 last:mb-0 leading-relaxed">{children}</p>
+          ),
+          strong: ({ children }) => (
+            <strong className="font-semibold text-[var(--text-primary)]">{children}</strong>
+          ),
+          em: ({ children }) => <em className="italic">{children}</em>,
+          a: ({ href, children }) => {
+            const external = !!href && /^https?:\/\//.test(href);
+            return external ? (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--accent-cyan)] hover:underline break-words"
+              >
+                {children}
+              </a>
+            ) : (
+              <Link href={href || "#"} className="text-[var(--accent-cyan)] hover:underline">
+                {children}
+              </Link>
+            );
+          },
+          ul: ({ children }) => (
+            <ul className="my-2 space-y-1 list-disc list-outside pl-5">{children}</ul>
+          ),
+          ol: ({ children }) => (
+            <ol className="my-2 space-y-1 list-decimal list-outside pl-5">{children}</ol>
+          ),
+          li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+          h1: ({ children }) => (
+            <h3 className="font-semibold text-[var(--text-primary)] text-base mt-3 mb-1">{children}</h3>
+          ),
+          h2: ({ children }) => (
+            <h3 className="font-semibold text-[var(--text-primary)] text-base mt-3 mb-1">{children}</h3>
+          ),
+          h3: ({ children }) => (
+            <h4 className="font-semibold text-[var(--text-primary)] mt-3 mb-1">{children}</h4>
+          ),
+          h4: ({ children }) => (
+            <h4 className="font-semibold text-[var(--text-primary)] mt-3 mb-1">{children}</h4>
+          ),
+          blockquote: ({ children }) => (
+            <blockquote className="border-l-2 border-[var(--border-default)] pl-3 my-2 text-[var(--text-muted)] italic">
+              {children}
+            </blockquote>
+          ),
+          hr: () => <hr className="my-3 border-[var(--border-subtle)]" />,
+          code: ({ className, children }) => {
+            const isBlock = /language-/.test(className || "");
+            return isBlock ? (
+              <code className={`${className || ""} font-mono text-[0.85em]`}>
+                {children}
+              </code>
+            ) : (
+              <code className="px-1 py-0.5 rounded bg-[var(--bg-tertiary)] border border-[var(--border-default)] font-mono text-[0.85em] text-[var(--text-primary)]">
+                {children}
+              </code>
+            );
+          },
+          pre: ({ children }) => (
+            <pre className="my-2 p-3 rounded-lg bg-[var(--bg-tertiary)] border border-[var(--border-default)] overflow-x-auto text-[var(--text-primary)] text-[0.85em]">
+              {children}
+            </pre>
+          ),
+          table: ({ children }) => (
+            <div className="my-2 overflow-x-auto rounded-lg border border-[var(--border-default)]">
+              <table className="w-full text-sm border-collapse">{children}</table>
+            </div>
+          ),
+          thead: ({ children }) => <thead>{children}</thead>,
+          tbody: ({ children }) => <tbody>{children}</tbody>,
+          tr: ({ children }) => <tr className="border-b border-[var(--border-subtle)] last:border-0">{children}</tr>,
+          th: ({ children }) => (
+            <th className="bg-[var(--bg-tertiary)] px-3 py-1.5 text-left font-semibold text-[var(--text-primary)] border-r border-[var(--border-subtle)] last:border-0">
+              {children}
+            </th>
+          ),
+          td: ({ children }) => (
+            <td className="px-3 py-1.5 align-top text-[var(--text-secondary)] border-r border-[var(--border-subtle)] last:border-0">
+              {children}
+            </td>
+          ),
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+    </div>
+  );
 }
 
 function getSourceUrl(id: string, type: string): string {
