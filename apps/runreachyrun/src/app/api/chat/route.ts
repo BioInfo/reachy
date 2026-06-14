@@ -5,7 +5,7 @@ const SYSTEM_PROMPT = `You are a helpful assistant for runreachyrun.com, a websi
 
 Context about the project:
 - Reachy Mini Lite is a small expressive robot from Pollen Robotics
-- The site documents apps like Focus Guardian (productivity body-double) and DJ Reactor (audio-reactive movements)
+- The site documents apps like Focus Guardian (productivity body-double), DJ Reactor (audio-reactive movements), and Hey, Reachy (a voice companion you talk to and it talks back)
 - The developer is Justin, who is building and documenting the journey with help from Claude Code
 - The site includes journal entries, blog posts, a timeline, and documentation of Claude Code collaboration
 
@@ -47,8 +47,9 @@ export async function POST(req: NextRequest) {
       : "";
 
     const response = await openrouter.chat.completions.create({
-      // Using Gemini Flash Lite 2.0 - super cheap, no rate limits
-      model: "google/gemini-2.0-flash-lite-001",
+      // Free OpenRouter model (rate-limited, $0). Answers are grounded by the
+      // client-side hybrid search over our prebuilt embeddings, passed as context.
+      model: "openai/gpt-oss-120b:free",
       messages: [
         { role: "system", content: SYSTEM_PROMPT },
         {
