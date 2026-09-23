@@ -611,7 +611,7 @@ IMPORTANT: Never describe your physical movements, gestures, or body language in
                     "openrouter": [
                         ("Gemini 2.5 Flash Lite", "google/gemini-2.5-flash-lite"),
                         ("Gemini 2.0 Flash", "google/gemini-2.0-flash-exp:free"),
-                        ("Claude 3.5 Sonnet", "anthropic/claude-3.5-sonnet"),
+                        ("Claude Sonnet 5", "anthropic/claude-sonnet-5"),
                         ("GPT-4o Mini", "openai/gpt-4o-mini"),
                     ],
                     "litellm": [
