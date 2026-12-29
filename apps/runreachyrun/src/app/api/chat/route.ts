@@ -18,13 +18,37 @@ When answering questions:
 
 Remember: This is a documentation site about a robot hobby project, not commercial support.`;
 
+// The site sends at most 4000 characters of context. These caps stop callers
+// from using the endpoint to push arbitrary large prompts at our API key.
+const MAX_MESSAGE_LENGTH = 2000;
+const MAX_CONTEXT_LENGTH = 6000;
+
 export async function POST(req: NextRequest) {
+  let body: { message?: unknown; context?: unknown } | null;
   try {
-    const { message, context } = await req.json();
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+
+  try {
+    const message = body?.message;
+    const context = body?.context;
 
     if (!message || typeof message !== "string") {
       return NextResponse.json(
         { error: "Message is required" },
+        { status: 400 }
+      );
+    }
+
+    if (
+      message.length > MAX_MESSAGE_LENGTH ||
+      (context != null &&
+        (typeof context !== "string" || context.length > MAX_CONTEXT_LENGTH))
+    ) {
+      return NextResponse.json(
+        { error: "Message is too long" },
         { status: 400 }
       );
     }
@@ -67,17 +91,16 @@ export async function POST(req: NextRequest) {
     console.error("Chat API error:", error);
 
     // Handle rate limiting
-    if (error instanceof Error && error.message.includes("rate")) {
+    if (error instanceof OpenAI.APIError && error.status === 429) {
       return NextResponse.json(
         { error: "Rate limited. Please try again in a moment." },
         { status: 429 }
       );
     }
 
-    // Return more specific error for debugging
-    const errorMessage = error instanceof Error ? error.message : "Unknown error";
+    // Details stay in the server log; upstream errors can name accounts and keys.
     return NextResponse.json(
-      { error: `Chat error: ${errorMessage}` },
+      { error: "Chat is unavailable right now. Please try again later." },
       { status: 500 }
     );
   }
