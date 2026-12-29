@@ -13,10 +13,8 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     // Check localStorage, default to dark (never follow system preference)
     const stored = localStorage.getItem("theme") as Theme | null;
     if (stored === "light") {
@@ -39,11 +37,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.toggle("dark", newTheme === "dark");
   };
 
-  // Prevent flash of wrong theme
-  if (!mounted) {
-    return null;
-  }
-
+  // Always render children: ThemeScript sets the class before first paint, and
+  // returning null here would leave every server-rendered page empty.
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
