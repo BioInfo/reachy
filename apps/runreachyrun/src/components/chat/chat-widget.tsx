@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useChat } from "./chat-provider";
 import Link from "next/link";
+import { getDocumentUrl } from "@/lib/rag/source-url";
 
 type ViewMode = "closed" | "compact" | "expanded";
 
@@ -135,14 +136,14 @@ export function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className={`fixed z-50 bg-[var(--bg-secondary)] border border-[var(--border-primary)] rounded-lg shadow-2xl flex flex-col overflow-hidden ${
+            className={`fixed z-50 bg-[var(--bg-secondary)] border border-[var(--border-default)] rounded-lg shadow-2xl flex flex-col overflow-hidden ${
               isExpanded
                 ? "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] max-w-[90vw] h-[600px] max-h-[85vh]"
                 : "bottom-24 right-6 w-[380px] max-w-[calc(100vw-3rem)] h-[500px] max-h-[calc(100vh-8rem)]"
             }`}
           >
             {/* Window Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-primary)] bg-[var(--bg-tertiary)]">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-default)] bg-[var(--bg-tertiary)]">
               <div className="flex items-center gap-3">
                 {/* Window dots */}
                 <div className="flex items-center gap-1.5">
@@ -256,7 +257,7 @@ export function ChatWidget() {
                           {message.sources.map((source) => (
                             <Link
                               key={source.id}
-                              href={getSourceUrl(source.id, source.type)}
+                              href={getDocumentUrl(source)}
                               className="inline-flex items-center gap-1 px-2 py-1 rounded text-xs bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--accent-cyan)] hover:bg-[var(--bg-tertiary)] transition-colors border border-[var(--border-subtle)]"
                             >
                               {source.title}
@@ -289,7 +290,7 @@ export function ChatWidget() {
             {/* Input */}
             <form
               onSubmit={handleSubmit}
-              className="p-4 border-t border-[var(--border-primary)] bg-[var(--bg-tertiary)]"
+              className="p-4 border-t border-[var(--border-default)] bg-[var(--bg-tertiary)]"
             >
               <div className="flex gap-2">
                 <input
@@ -299,7 +300,7 @@ export function ChatWidget() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask a question..."
                   disabled={isLoading}
-                  className="flex-1 px-4 py-3 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-primary)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-cyan)] text-sm"
+                  className="flex-1 px-4 py-3 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-default)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-cyan)] text-sm"
                 />
                 <button
                   type="submit"
@@ -418,22 +419,4 @@ function MarkdownContent({ content }: { content: string }) {
       </ReactMarkdown>
     </div>
   );
-}
-
-function getSourceUrl(id: string, type: string): string {
-  const slug = id.replace(`${type}-`, "");
-  switch (type) {
-    case "journal":
-      return `/journal/${slug}`;
-    case "blog":
-      return `/blog/${slug}`;
-    case "timeline":
-      return `/timeline#${slug}`;
-    case "app":
-      return `/apps/${slug}`;
-    case "claude-session":
-      return `/claude#${slug}`;
-    default:
-      return "/";
-  }
 }

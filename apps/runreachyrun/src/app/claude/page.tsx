@@ -679,6 +679,8 @@ export default function ClaudePage() {
               {sessions.map((session, index) => (
                 <motion.div
                   key={session.id}
+                  id={session.id}
+                  className="scroll-mt-24"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.4 + index * 0.05 }}

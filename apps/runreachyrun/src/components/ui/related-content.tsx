@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Icon } from "@/components/ui/icon";
 import { SignalBadge } from "@/components/ui/signal-badge";
 import { getRelatedDocuments } from "@/lib/rag/vector-search";
+import { getDocumentUrl } from "@/lib/rag/source-url";
 import type { EmbeddingDocument } from "@/lib/rag/types";
 import { formatDate } from "@/lib/date";
 
@@ -95,8 +96,8 @@ export function RelatedContent({
             transition={{ delay: index * 0.1 }}
           >
             <Link
-              href={getHref(doc)}
-              className="block p-4 bg-[var(--bg-secondary)] border border-[var(--border-primary)] rounded-lg hover:border-[var(--accent-cyan)] transition-colors group"
+              href={getDocumentUrl(doc)}
+              className="block p-4 bg-[var(--bg-secondary)] border border-[var(--border-default)] rounded-lg hover:border-[var(--accent-cyan)] transition-colors group"
             >
               <div className="flex items-center gap-2 mb-2">
                 <Icon
@@ -128,22 +129,4 @@ export function RelatedContent({
       </div>
     </div>
   );
-}
-
-function getHref(doc: RelatedDocument): string {
-  const slug = doc.metadata.slug || doc.id.replace(`${doc.type}-`, "");
-  switch (doc.type) {
-    case "journal":
-      return `/journal/${slug}`;
-    case "blog":
-      return `/blog/${slug}`;
-    case "timeline":
-      return `/timeline#${slug}`;
-    case "app":
-      return `/apps/${slug}`;
-    case "claude-session":
-      return `/claude#${slug}`;
-    default:
-      return "/";
-  }
 }

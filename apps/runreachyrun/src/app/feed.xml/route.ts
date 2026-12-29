@@ -1,10 +1,10 @@
-import { getAllBlogPosts, getAllJournalEntries } from "@/lib/content";
+import { getAllJournalEntries } from "@/lib/content";
+import { blogPosts } from "@/content/blog/data";
 
 export const revalidate = 3600; // Revalidate every hour
 
 export async function GET() {
-  const siteUrl = "https://runreachyrun.com";
-  const blogPosts = await getAllBlogPosts();
+  const siteUrl = "https://www.runreachyrun.com";
   const journalEntries = await getAllJournalEntries();
 
   // Combine blog posts and journal entries for the feed
@@ -17,16 +17,14 @@ export async function GET() {
     category: string;
   }> = [];
 
-  // Add blog posts (only drafts and ready, not just ideas)
+  // Add published blog posts
   for (const post of blogPosts) {
-    if (post.status === "idea") continue;
-
     const slug = post.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
     items.push({
       title: post.title,
-      link: `${siteUrl}/blog#${slug}`,
-      description: post.hook || post.angle || post.content.slice(0, 200),
-      pubDate: new Date().toUTCString(), // Blog posts don't have dates yet
+      link: `${siteUrl}/blog/${post.slug}`,
+      description: post.summary,
+      pubDate: new Date(post.date).toUTCString(),
       guid: `blog-${slug}`,
       category: "Blog",
     });

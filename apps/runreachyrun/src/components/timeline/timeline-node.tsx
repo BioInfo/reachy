@@ -40,7 +40,7 @@ export function TimelineNode({ node, isFirst, isLast }: TimelineNodeProps) {
   const formattedDate = formatDate(node.date);
 
   return (
-    <div className="relative flex gap-6">
+    <div id={node.id} className="relative flex gap-6 scroll-mt-24">
       {/* Timeline spine */}
       <div className="flex flex-col items-center">
         {/* Connector line (top) */}

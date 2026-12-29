@@ -107,7 +107,7 @@ export function searchByKeywords(
 
     for (const term of queryTerms) {
       // Count occurrences
-      const regex = new RegExp(term, "gi");
+      const regex = new RegExp(term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
       const matches = text.match(regex);
       if (matches) {
         // Weight title matches more heavily

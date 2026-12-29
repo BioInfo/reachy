@@ -7,6 +7,7 @@ import { SignalBadge } from "@/components/ui/signal-badge";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
 import { loadEmbeddings, hybridSearch } from "@/lib/rag/vector-search";
+import { getDocumentUrl } from "@/lib/rag/source-url";
 import type { EmbeddingDocument, EmbeddingsData } from "@/lib/rag/types";
 import type { TimelineNode, JournalEntry } from "@/types";
 import { formatDate } from "@/lib/date";
@@ -96,7 +97,7 @@ export function SearchDialog({
           title: r.document.title,
           summary: r.document.content.slice(0, 200),
           date: r.document.metadata.date || "",
-          href: getHref(r.document),
+          href: getDocumentUrl(r.document),
           matches: [],
           score: r.score,
           matchType: r.matchType,
@@ -415,22 +416,4 @@ export function SearchDialog({
 function mapType(type: EmbeddingDocument["type"]): SearchResult["type"] {
   if (type === "claude-session") return "claude-session";
   return type as SearchResult["type"];
-}
-
-function getHref(doc: EmbeddingDocument): string {
-  const slug = doc.metadata.slug || doc.id.replace(`${doc.type}-`, "");
-  switch (doc.type) {
-    case "journal":
-      return `/journal/${slug}`;
-    case "blog":
-      return `/blog/${slug}`;
-    case "timeline":
-      return `/timeline#${slug}`;
-    case "app":
-      return `/apps/${slug}`;
-    case "claude-session":
-      return `/claude#${slug}`;
-    default:
-      return "/";
-  }
 }
