@@ -15,6 +15,9 @@ loop.
 
 Command handlers must be quick and non-blocking (set an intent flag the control
 loop reads); never drive robot motion inside a request.
+
+Requests from other websites are refused (see `_LocalOnlyGuard`): binding to
+127.0.0.1 does not stop a page open in the user's own browser from calling us.
 """
 
 from __future__ import annotations
@@ -24,6 +27,7 @@ import logging
 import threading
 from pathlib import Path
 from typing import Any, Callable, Optional
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -33,6 +37,45 @@ logger = logging.getLogger(__name__)
 
 StateProvider = Callable[[], dict[str, Any]]
 CommandHandler = Callable[[dict[str, Any]], dict[str, Any]]
+
+
+_LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
+
+
+class _LocalOnlyGuard:
+    """Reject cross-site HTTP and WebSocket requests.
+
+    - `Origin`, when a browser sends one, must match the `Host` being called.
+    - When the server is bound to loopback, `Host` must be a loopback name, which
+      stops a DNS-rebinding page from passing as same-origin.
+
+    Non-browser clients (curl, scripts) send no `Origin` and are unaffected.
+    """
+
+    def __init__(self, app: Any, *, loopback_only: bool):
+        self.app = app
+        self.loopback_only = loopback_only
+
+    def _allowed(self, scope: dict[str, Any]) -> bool:
+        headers = {k.lower(): v.decode("latin-1") for k, v in scope["headers"]}
+        host = headers.get(b"host", "")
+        try:
+            if self.loopback_only and urlsplit(f"//{host}").hostname not in _LOOPBACK_HOSTS:
+                return False
+            origin = headers.get(b"origin")
+            return origin is None or urlsplit(origin).netloc.lower() == host.lower()
+        except ValueError:  # malformed host or origin
+            return False
+
+    async def __call__(self, scope, receive, send):  # noqa: ANN001, ANN204
+        if scope["type"] not in ("http", "websocket") or self._allowed(scope):
+            await self.app(scope, receive, send)
+        elif scope["type"] == "websocket":
+            await receive()  # websocket.connect
+            await send({"type": "websocket.close", "code": 1008})
+        else:
+            response = JSONResponse({"error": "cross-site request refused"}, status_code=403)
+            await response(scope, receive, send)
 
 
 class AppServer:
@@ -64,6 +107,7 @@ class AppServer:
 
     def _build_app(self) -> FastAPI:
         api = FastAPI(title=self.app_name)
+        api.add_middleware(_LocalOnlyGuard, loopback_only=self.host in _LOOPBACK_HOSTS)
 
         @api.get("/api/health")
         def health():  # noqa: ANN202
