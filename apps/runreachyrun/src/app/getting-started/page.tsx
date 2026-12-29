@@ -29,7 +29,7 @@ function StepCard({ step, delay }: { step: Step; delay: number }) {
               {step.number}
             </span>
           </div>
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <h3 className="text-lg font-medium text-[var(--text-primary)] mb-3">
               {step.title}
             </h3>

@@ -339,7 +339,7 @@ export default function AppDetailPage() {
             </Card>
 
             {/* Tabs */}
-            <div className="flex gap-1 mb-4 border-b border-[var(--border-subtle)]">
+            <div className="flex gap-1 mb-4 border-b border-[var(--border-subtle)] overflow-x-auto">
               {[
                 { id: "quickstart" as TabId, label: "Quick Start" },
                 { id: "config" as TabId, label: "Configuration" },

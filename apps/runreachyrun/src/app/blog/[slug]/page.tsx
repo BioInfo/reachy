@@ -19,6 +19,9 @@ export async function generateStaticParams() {
 // Revalidate every 5 minutes
 export const revalidate = 300;
 
+// Every slug is known at build time; anything else is a real 404, not a 200.
+export const dynamicParams = false;
+
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }

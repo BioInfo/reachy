@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import ReactMarkdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { SignalBadge } from "@/components/ui/signal-badge";
@@ -14,6 +16,9 @@ import { formatDate } from "@/lib/date";
 
 // Revalidate every 5 minutes
 export const revalidate = 300;
+
+// Every slug is known at build time; anything else is a real 404, not a 200.
+export const dynamicParams = false;
 
 type BadgeVariant = "cyan" | "amber" | "success" | "failure" | "default";
 
@@ -243,132 +248,61 @@ export default async function JournalEntryPage({
   );
 }
 
-// Safe inline formatting using React elements only
-function formatInline(text: string): React.ReactNode[] {
-  const result: React.ReactNode[] = [];
-  let remaining = text;
-  let key = 0;
+const markdownComponents: Components = {
+  h2: ({ children }) => (
+    <h2 className="text-xl font-mono font-bold text-[var(--text-primary)] mt-8 mb-4">{children}</h2>
+  ),
+  h3: ({ children }) => (
+    <h3 className="text-lg font-mono font-semibold text-[var(--text-primary)] mt-6 mb-3">{children}</h3>
+  ),
+  p: ({ children }) => (
+    <p className="text-[var(--text-secondary)] leading-relaxed my-4">{children}</p>
+  ),
+  strong: ({ children }) => (
+    <strong className="font-semibold text-[var(--text-primary)]">{children}</strong>
+  ),
+  a: ({ href, children }) => (
+    <a href={href} className="text-[var(--accent-cyan)] hover:underline break-words">{children}</a>
+  ),
+  ul: ({ children }) => (
+    <ul className="my-4 space-y-2 list-disc pl-5 text-[var(--text-secondary)]">{children}</ul>
+  ),
+  ol: ({ children, start }) => (
+    <ol start={start} className="my-4 space-y-2 list-decimal pl-5 text-[var(--text-secondary)]">{children}</ol>
+  ),
+  blockquote: ({ children }) => (
+    <blockquote className="border-l-2 border-[var(--accent-cyan)] pl-4 my-6 text-[var(--text-secondary)] italic">
+      {children}
+    </blockquote>
+  ),
+  hr: () => <hr className="my-8 border-[var(--border-subtle)]" />,
+  code: ({ children }) => (
+    <code className="font-mono text-sm bg-[var(--bg-tertiary)] px-1.5 py-0.5 rounded text-[var(--accent-cyan)] break-words">
+      {children}
+    </code>
+  ),
+  pre: ({ children }) => (
+    <pre className="bg-[var(--bg-tertiary)] border border-[var(--border-subtle)] rounded-lg p-4 overflow-x-auto my-6 font-mono text-sm text-[var(--text-primary)] [&>code]:p-0 [&>code]:text-[var(--text-primary)] [&>code]:break-normal">
+      {children}
+    </pre>
+  ),
+  table: ({ children }) => (
+    <div className="my-6 overflow-x-auto rounded-lg border border-[var(--border-default)]">
+      <table className="w-full text-sm border-collapse text-[var(--text-secondary)]">{children}</table>
+    </div>
+  ),
+  th: ({ children }) => (
+    <th className="bg-[var(--bg-tertiary)] px-3 py-2 text-left font-semibold text-[var(--text-primary)]">{children}</th>
+  ),
+  td: ({ children }) => (
+    <td className="px-3 py-2 align-top border-t border-[var(--border-subtle)]">{children}</td>
+  ),
+};
 
-  while (remaining.length > 0) {
-    const codeMatch = remaining.match(/^`([^`]+)`/);
-    if (codeMatch) {
-      result.push(
-        <code
-          key={key++}
-          className="font-mono text-sm bg-[var(--bg-tertiary)] px-1.5 py-0.5 rounded text-[var(--accent-cyan)]"
-        >
-          {codeMatch[1]}
-        </code>
-      );
-      remaining = remaining.slice(codeMatch[0].length);
-      continue;
-    }
-
-    const boldMatch = remaining.match(/^\*\*([^*]+)\*\*/);
-    if (boldMatch) {
-      result.push(
-        <strong key={key++} className="font-semibold text-[var(--text-primary)]">
-          {boldMatch[1]}
-        </strong>
-      );
-      remaining = remaining.slice(boldMatch[0].length);
-      continue;
-    }
-
-    const nextSpecial = remaining.search(/`|\*\*/);
-    if (nextSpecial === -1) {
-      result.push(remaining);
-      break;
-    } else if (nextSpecial === 0) {
-      result.push(remaining[0]);
-      remaining = remaining.slice(1);
-    } else {
-      result.push(remaining.slice(0, nextSpecial));
-      remaining = remaining.slice(nextSpecial);
-    }
-  }
-
-  return result;
-}
-
-// Safe markdown renderer using React elements only - no innerHTML
 function MarkdownRenderer({ content }: { content: string }) {
-  const blocks = content.split("\n\n");
-
   return (
-    <>
-      {blocks.map((block, index) => {
-        const trimmed = block.trim();
-
-        if (trimmed.startsWith("## ")) {
-          return (
-            <h2
-              key={index}
-              className="text-xl font-mono font-bold text-[var(--text-primary)] mt-8 mb-4"
-            >
-              {trimmed.slice(3)}
-            </h2>
-          );
-        }
-
-        if (trimmed.startsWith("```")) {
-          const lines = trimmed.split("\n");
-          const lang = lines[0].slice(3);
-          const code = lines.slice(1, -1).join("\n");
-          return (
-            <pre
-              key={index}
-              className="bg-[var(--bg-tertiary)] border border-[var(--border-subtle)] rounded-lg p-4 overflow-x-auto my-6"
-            >
-              {lang && (
-                <span className="font-mono text-xs text-[var(--text-muted)] block mb-2">
-                  {lang}
-                </span>
-              )}
-              <code className="font-mono text-sm text-[var(--text-primary)]">
-                {code}
-              </code>
-            </pre>
-          );
-        }
-
-        if (trimmed.startsWith("> ")) {
-          return (
-            <blockquote
-              key={index}
-              className="border-l-2 border-[var(--accent-cyan)] pl-4 my-6 text-[var(--text-secondary)] italic"
-            >
-              {trimmed.slice(2)}
-            </blockquote>
-          );
-        }
-
-        if (trimmed.match(/^[0-9]+\. /) || trimmed.startsWith("- ")) {
-          const items = trimmed.split("\n");
-          const isOrdered = trimmed.match(/^[0-9]+\. /);
-          const ListTag = isOrdered ? "ol" : "ul";
-          return (
-            <ListTag
-              key={index}
-              className={`my-4 space-y-2 ${isOrdered ? "list-decimal" : "list-disc"} list-inside text-[var(--text-secondary)]`}
-            >
-              {items.map((item, i) => (
-                <li key={i}>{formatInline(item.replace(/^[0-9]+\. |- /, ""))}</li>
-              ))}
-            </ListTag>
-          );
-        }
-
-        if (trimmed) {
-          return (
-            <p key={index} className="text-[var(--text-secondary)] leading-relaxed my-4">
-              {formatInline(trimmed)}
-            </p>
-          );
-        }
-
-        return null;
-      })}
-    </>
+    <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
+      {content}
+    </ReactMarkdown>
   );
 }
