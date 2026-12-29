@@ -123,7 +123,7 @@ export function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-[var(--text-muted)]">
           <div className="flex items-center gap-4">
-            <p>&copy; {currentYear} Justin Johnson. All rights reserved.</p>
+            <p suppressHydrationWarning>&copy; {currentYear} Justin Johnson. All rights reserved.</p>
             <span className="hidden md:inline text-[var(--border-subtle)]">|</span>
             <a
               href="/privacy"
