@@ -21,7 +21,7 @@ export default function PrivacyPage() {
               Privacy & Cookies
             </h1>
             <p className="text-[var(--text-secondary)]">
-              Last updated: December 2024
+              Last updated: December 2026
             </p>
           </header>
 
@@ -53,6 +53,27 @@ export default function PrivacyPage() {
               <p className="text-[var(--text-secondary)] leading-relaxed mt-4">
                 IP addresses are anonymized. We do not collect names, email addresses, or other personally
                 identifiable information through analytics.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-mono text-xl font-semibold text-[var(--text-primary)] mb-4">
+                Chat
+              </h2>
+              <p className="text-[var(--text-secondary)] leading-relaxed">
+                When you ask the chat a question, the site sends it to OpenRouter, with matching text from this
+                site, and an AI model there writes the answer. The site doesn&apos;t save your question. OpenRouter
+                and the company running the model may keep it under their own rules, so leave out anything private.
+                See{" "}
+                <a
+                  href="https://openrouter.ai/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline"
+                >
+                  OpenRouter&apos;s privacy policy
+                </a>
+                .
               </p>
             </section>
 
@@ -112,7 +133,7 @@ export default function PrivacyPage() {
                 Third-Party Services
               </h2>
               <p className="text-[var(--text-secondary)] leading-relaxed">
-                This site uses Google Analytics, which is operated by Google LLC. For information on how Google
+                This site uses OpenRouter for the chat, as described above, and Google Analytics, which is operated by Google LLC. For information on how Google
                 processes data, see{" "}
                 <a
                   href="https://policies.google.com/privacy"
