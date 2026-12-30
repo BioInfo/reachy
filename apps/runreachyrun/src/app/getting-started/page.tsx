@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import Image from "next/image";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { Card } from "@/components/ui/card";
@@ -282,13 +281,18 @@ pip install -e .`}
             transition={{ duration: 0.5, delay: 0.1 }}
             className="mb-12 rounded-xl overflow-hidden border border-[var(--border-subtle)]"
           >
-            <Image
-              src="/media/reachy-hello.gif"
-              alt="Reachy Mini waving hello"
+            <video
+              src="/media/reachy-hello.mp4"
+              poster="/media/reachy-hello.jpg"
+              aria-label="Reachy Mini on a desk, waving hello"
               width={800}
-              height={400}
+              height={450}
               className="w-full h-auto"
-              unoptimized
+              autoPlay
+              loop
+              muted
+              playsInline
+              controls
             />
           </motion.div>
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MotionProvider } from "@/components/ui/motion-provider";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider, ThemeScript } from "@/components/theme";
 import { ChatProvider, ChatWidget } from "@/components/chat";
@@ -75,10 +76,12 @@ export default function RootLayout({
         <GoogleAnalytics />
         <ThemeScript />
         <ThemeProvider>
+          <MotionProvider>
           <ChatProvider>
             {children}
             <ChatWidget />
           </ChatProvider>
+          </MotionProvider>
         </ThemeProvider>
         <CookieConsent />
       </body>

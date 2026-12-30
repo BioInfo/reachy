@@ -53,7 +53,7 @@ export function CookieConsent() {
                       href="/privacy"
                       className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline"
                     >
-                      Learn more
+                      Read the privacy policy
                     </Link>
                   </p>
                 </div>

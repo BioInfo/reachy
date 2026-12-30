@@ -1,1 +1,1 @@
-export { ReachyVisualizer } from "./reachy-visualizer";
+export { ReachyVisualizer } from "./lazy-visualizer";

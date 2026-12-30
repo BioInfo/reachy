@@ -32,6 +32,7 @@ export function AnimatedBackground() {
     window.addEventListener("resize", resizeCanvas);
 
     // Initialize particles
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const particleCount = 30;
     particlesRef.current = Array.from({ length: particleCount }, () => ({
       x: Math.random() * canvas.width,
@@ -103,7 +104,7 @@ export function AnimatedBackground() {
         }
       }
 
-      animationRef.current = requestAnimationFrame(animate);
+      if (!still) animationRef.current = requestAnimationFrame(animate);
     };
 
     animate();
