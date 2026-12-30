@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-- **Python:** 3.10 - 3.13
+- **Python:** 3.11 or newer
 - **Git LFS:** Required for model assets
 
 ```bash
@@ -35,7 +35,7 @@ pip install reachy-mini
 
 ### With Simulation Support
 ```bash
-pip install reachy-mini[mujoco]
+pip install "reachy-mini[mujoco]"
 ```
 
 ### From Source (Development)

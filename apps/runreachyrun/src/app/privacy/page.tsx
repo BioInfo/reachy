@@ -117,7 +117,7 @@ export default function PrivacyPage() {
                   href="https://policies.google.com/privacy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--accent-cyan)] hover:underline"
+                  className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline"
                 >
                   Google&apos;s Privacy Policy
                 </a>
@@ -142,19 +142,19 @@ export default function PrivacyPage() {
               <p className="text-[var(--text-secondary)] leading-relaxed">
                 Questions about this policy? Reach out via{" "}
                 <a
-                  href="https://twitter.com/bioinfo"
+                  href="https://x.com/builderleader"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--accent-cyan)] hover:underline"
+                  className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline"
                 >
-                  Twitter
+                  X
                 </a>{" "}
                 or open an issue on{" "}
                 <a
                   href="https://github.com/BioInfo/reachy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--accent-cyan)] hover:underline"
+                  className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline"
                 >
                   GitHub
                 </a>

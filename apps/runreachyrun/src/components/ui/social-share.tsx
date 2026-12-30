@@ -17,7 +17,7 @@ export function SocialShare({ title, url, summary, className = "" }: SocialShare
   const encodedSummary = encodeURIComponent(summary || "");
 
   const shareLinks = {
-    twitter: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
+    twitter: `https://x.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
     linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
     bluesky: `https://bsky.app/intent/compose?text=${encodedTitle}%20${encodedUrl}`,
     hackernews: `https://news.ycombinator.com/submitlink?u=${encodedUrl}&t=${encodedTitle}`,
@@ -43,7 +43,7 @@ export function SocialShare({ title, url, summary, className = "" }: SocialShare
         target="_blank"
         rel="noopener noreferrer"
         className="p-2 text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-tertiary)] rounded-lg transition-colors"
-        title="Share on X (Twitter)"
+        title="Share on X"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
           <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />

@@ -31,10 +31,8 @@ export const metadata: Metadata = {
     "development journal",
   ],
   authors: [{ name: "Justin Johnson" }],
+  // No share title here: each page then shares its own.
   openGraph: {
-    title: "runreachyrun: building a Reachy Mini Lite",
-    description:
-      "Justin Johnson's build log for a Reachy Mini Lite robot: the apps, the session notes and the code.",
     type: "website",
     locale: "en_US",
     images: [
@@ -48,8 +46,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "runreachyrun",
-    description: "Building a Reachy Mini Lite robot",
     images: ["/og-image.png"],
   },
   alternates: {

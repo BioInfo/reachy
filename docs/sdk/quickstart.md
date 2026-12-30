@@ -2,7 +2,7 @@
 
 ## 1. Prerequisites
 
-- Python 3.10-3.13
+- Python 3.11 or newer
 - Virtual environment with `reachy-mini` installed
 
 ## 2. Ensure the Daemon is Running
@@ -16,6 +16,8 @@
 **Verify:** Open http://localhost:8000 - you should see the Reachy Dashboard.
 
 ## 3. Your First Script
+
+Save this as `hello.py`:
 
 ```python
 from reachy_mini import ReachyMini

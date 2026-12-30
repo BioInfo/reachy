@@ -19,8 +19,7 @@ tags:
 
 A voice companion for Reachy Mini. Say a wake word, talk, and the robot talks back,
 all out of its own speaker. It listens, thinks, replies in a natural spoken voice,
-and nods gently while it speaks. The robot's reaction is the product; the language
-model behind it is just the engine, and it is swappable.
+and nods gently while it speaks. You choose the language model.
 
 ## How it works
 
@@ -52,7 +51,7 @@ serve chat, text-to-speech, and transcription with a single key.
 
 ## Configuration
 
-Everything is environment-driven. Nothing is hardcoded.
+Set these in the environment.
 
 ```bash
 # the brain (any OpenAI-compatible chat endpoint)
@@ -70,8 +69,7 @@ export HEY_REACHY_WAKE_THRESHOLD=0.4
 ```
 
 > Wake word note: the keyless presets above are what ship today. A custom "Hey,
-> Reachy" wake model is straightforward to train with openWakeWord and is on the
-> roadmap. Until then, pick the preset that triggers most reliably for you.
+> Reachy" wake model can be trained with openWakeWord, but there isn't one yet. Until then, pick the preset that triggers most reliably for you.
 
 ## Running
 
@@ -108,4 +106,4 @@ but the robot will not move.
 
 ## License
 
-MIT. Part of a build-in-public Reachy Mini project: https://runreachyrun.com
+MIT. Build log: https://www.runreachyrun.com

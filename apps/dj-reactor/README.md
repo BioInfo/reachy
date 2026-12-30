@@ -18,26 +18,22 @@ tags:
 
 # DJ Reactor
 
-A music visualizer for Reachy Mini that turns your robot into a dance partner. It
-listens to whatever's playing, finds the beat, and grooves along in real time:
-body sway on the bass, head bob on the mids, antennas on the treble, and a
-signature move when a drop hits.
-
-v2 is a ground-up rebuild on a shared app layer (audio analysis, robot motion,
-persistence, and a live React control panel) reused across the Reachy Mini apps.
+An app that makes a Reachy Mini robot dance to your music. It finds the beat,
+sways the body on the bass, bobs the head on the mids, bounces the antennas on the
+treble, and does a dance move when a drop hits.
 
 ## What it does
 
-- **Real-time audio analysis** - FFT splits the sound into bass / mid / treble and
+- **Audio analysis** - FFT splits the sound into bass / mid / treble and
   tracks energy onsets to detect beats and estimate BPM.
 - **Beat-synced dancing** - bass drives a big body sway, mids drive the head,
   treble bounces the antennas, and each beat punches an emphasis (headbang, nod,
   or tilt) chosen by the genre.
 - **Genre styles** - Electronic, Rock, Hip-Hop, Pop, Jazz, Classical, Chill, each
   with its own movement character.
-- **Drop reactions** - a heavy onset triggers a signature dance-library move that
-  briefly takes over, then the groove resumes.
-- **Live control panel** - a React UI shows the beat pulse, the three bands, BPM,
+- **Drop reactions** - a big hit sets off a dance move, and then it goes back to
+  following the beat.
+- **Live control panel** - a web page shows the beat, the three bands, BPM,
   and your set stats, with genre / intensity / sensitivity / sound controls.
 
 ## How it works
@@ -87,7 +83,7 @@ Everything is env-overridable (`DJ_*`) and most is also live in the panel:
 | Setting | Env | Default | Notes |
 |---------|-----|---------|-------|
 | Genre | `DJ_GENRE` | electronic | movement style |
-| Intensity | `DJ_INTENSITY` | 0.7 | how dramatic the motion is (0.1-1.0) |
+| Intensity | `DJ_INTENSITY` | 0.5 | how dramatic the motion is (0.1-1.0) |
 | Sensitivity | `DJ_SENSITIVITY` | 0.6 | how easily beats trigger (0.2-1.0) |
 | Sound | `DJ_SOUND_ENABLED` | on | reaction sounds (music app → on by default) |
 | Drop reactions | `DJ_REACT_TO_DROPS` | on | signature move on a drop |

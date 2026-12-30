@@ -6,7 +6,7 @@ export const appsData: AppPage[] = [
     title: "Focus Guardian",
     tagline: "A robot that keeps you on task",
     description:
-      "Reachy sits with you while you work, notices when you get distracted, and nudges you back with small movements. It's based on body doubling, a technique people with ADHD use to focus.",
+      "Reachy sits with you while you work, notices when you leave your desk, and nudges you back with small movements. It's based on body doubling, a technique people with ADHD use to focus.",
     status: "live",
     icon: "Target",
 
@@ -20,7 +20,7 @@ export const appsData: AppPage[] = [
         icon: "Eye",
         title: "Attention Tracking",
         description:
-          "Tracks your head pose to notice when you look away from the screen. Reachy reacts with a curious or encouraging look.",
+          "The robot's camera watches for movement in the part of the picture where you sit. If you have a vision model, it can look at the picture instead.",
       },
       {
         icon: "Timer",
@@ -32,13 +32,13 @@ export const appsData: AppPage[] = [
         icon: "Smile",
         title: "Robot Expressions",
         description:
-          "Nods, tilts and antenna dances that change with how focused you are.",
+          "Its own set of moves for starting, nudging, taking a break and finishing.",
       },
       {
         icon: "BarChart3",
         title: "Session History",
         description:
-          "See when you focus best and what breaks your concentration.",
+          "Counts your sessions, focus minutes and nudges, with an average score.",
       },
     ],
 
@@ -53,13 +53,13 @@ export const appsData: AppPage[] = [
         step: 2,
         title: "Get to Work",
         description:
-          "The camera tracks your head pose. While you're focused, Reachy mostly stays still.",
+          "The camera checks that you're there. While you are, Reachy mostly stays still.",
       },
       {
         step: 3,
         title: "Get a Nudge",
         description:
-          "If you look away too long, Reachy tilts its head or waggles an antenna.",
+          "If you're gone too long, Reachy tilts its head or waggles an antenna.",
       },
       {
         step: 4,
@@ -71,49 +71,47 @@ export const appsData: AppPage[] = [
 
     prerequisites: [
       "Reachy Mini Lite (physical robot or simulation)",
-      "Python 3.10+",
-      "Webcam for head pose detection",
+      "Python 3.11+",
+      "The robot's camera (you can turn it off)",
       "Reachy daemon running on port 8000",
     ],
 
-    quickStart: `# Clone the repo
-git clone https://github.com/BioInfo/reachy.git
-cd reachy/apps/focus-guardian
+    quickStart: `# Install the app
+pip install git+https://huggingface.co/spaces/RyeCatcher/focus_guardian
 
-# Install dependencies
-pip install -r requirements.txt
+# Start the robot's daemon
+reachy-mini-daemon
 
-# Run with simulation
-python app.py --simulation
+# Open http://localhost:8000 and start Focus Guardian.
+# Its own page is at http://localhost:7862`,
 
-# Run with physical robot
-python app.py`,
-
-    configuration: `# config.py options
-WORK_DURATION = 25  # minutes
-BREAK_DURATION = 5  # minutes
-DISTRACTION_THRESHOLD = 3  # seconds before nudge
-CELEBRATION_INTENSITY = "medium"  # low, medium, high`,
+    configuration: `# environment (FG_*)
+FG_DURATION_MIN=25        # minutes of work
+FG_BREAK_MIN=5            # minutes of break, 0 for none
+FG_DISTRACTION_GRACE_S=5  # seconds away before a nudge
+FG_NUDGE_COOLDOWN_S=20    # seconds between nudges
+FG_CAMERA_ENABLED=1       # 0 to run without the camera
+FG_SOUND_ENABLED=0        # 1 to turn sounds on`,
 
     troubleshooting: [
       {
         problem: "Camera not detected",
         solution:
-          "Ensure your webcam is connected and not in use by another app. Try specifying the camera index: --camera 1",
+          "The app uses the robot's camera. Check that no other program is using it, or set FG_CAMERA_ENABLED=0 and run it as a timer.",
       },
       {
         problem: "Robot not responding",
         solution:
-          "Check that the Reachy daemon is running: curl http://localhost:8000/health-check",
+          "Check that the Reachy daemon is running: open http://localhost:8000",
       },
       {
-        problem: "Head pose jittery",
+        problem: "Nudges while you're at your desk",
         solution:
-          "Improve lighting conditions. The head pose model works best with even, front-facing light.",
+          "By default it watches the left 40% of the picture. If you sit on the other side, set FG_MOTION_ROI_LEFT=0.6 and FG_MOTION_ROI_RIGHT=1.0.",
       },
     ],
 
-    techStack: ["Python", "Gradio", "MediaPipe", "OpenCV", "Reachy SDK"],
+    techStack: ["Python", "OpenCV", "FastAPI", "React", "Reachy SDK"],
 
     journalEntries: ["focus-guardian-prd", "camera-debugging"],
     timelineNodes: ["focus-guardian-concept", "camera-issues"],
@@ -147,7 +145,7 @@ CELEBRATION_INTENSITY = "medium"  # low, medium, high`,
     title: "DJ Reactor",
     tagline: "Reachy dances to your music",
     description:
-      "Play some music and Reachy dances to it. The app finds the beat and the frequencies, and turns them into head bobs, antenna waggles and LED colors.",
+      "Play some music and Reachy dances to it. The app finds the beat and the frequencies, and turns them into body sway, head bobs and antenna waggles.",
     status: "live",
     icon: "Music",
 
@@ -171,15 +169,15 @@ CELEBRATION_INTENSITY = "medium"  # low, medium, high`,
       },
       {
         icon: "Palette",
-        title: "LED Colors",
+        title: "Seven Genres",
         description:
-          "The antenna LEDs follow the music: red for bass, green for mids, blue for highs.",
+          "Electronic, rock, hip-hop, pop, jazz, classical and chill each have their own way of moving.",
       },
       {
         icon: "Sparkles",
-        title: "Dance Moves",
+        title: "Drop Reactions",
         description:
-          "Preset moves that blend with the music, from a small sway to full party mode.",
+          "A big hit sets off a dance move, and then Reachy goes back to the groove.",
       },
     ],
 
@@ -188,13 +186,13 @@ CELEBRATION_INTENSITY = "medium"  # low, medium, high`,
         step: 1,
         title: "Audio Input",
         description:
-          "Use your microphone, system audio or a file.",
+          "Use your microphone, or send your computer's own sound through a loopback device such as BlackHole.",
       },
       {
         step: 2,
         title: "Frequency Analysis",
         description:
-          "An FFT splits the audio into bands. Bass moves the head, and highs set the antenna speed.",
+          "An FFT splits the audio into bands. Bass sways the body, mids move the head and highs bounce the antennas.",
       },
       {
         step: 3,
@@ -206,36 +204,32 @@ CELEBRATION_INTENSITY = "medium"  # low, medium, high`,
         step: 4,
         title: "Movement",
         description:
-          "Head position, antenna angles and LED colors all update live.",
+          "Body, head and antennas move about ten times a second.",
       },
     ],
 
     prerequisites: [
       "Reachy Mini Lite (physical robot or simulation)",
-      "Python 3.10+",
+      "Python 3.11+",
       "Audio input (microphone or system audio)",
       "Reachy daemon running on port 8000",
     ],
 
-    quickStart: `# Clone the repo
-git clone https://github.com/BioInfo/reachy.git
-cd reachy/apps/dj-reactor
+    quickStart: `# Install the app
+pip install git+https://huggingface.co/spaces/RyeCatcher/dj_reactor
 
-# Install dependencies
-pip install -r requirements.txt
+# Start the robot's daemon
+reachy-mini-daemon
 
-# Run with microphone input
-python app.py --input mic
+# Open http://localhost:8000 and start DJ Reactor.
+# Its own page is at http://localhost:7861`,
 
-# Run with audio file
-python app.py --input file --file path/to/song.mp3`,
-
-    configuration: `# config.py options
-AUDIO_INPUT = "mic"  # mic, system, file
-SENSITIVITY = 0.7  # 0.0-1.0, how reactive
-MOVEMENT_SCALE = 1.0  # movement amplitude multiplier
-LED_ENABLED = True
-BEAT_SYNC = True`,
+    configuration: `# environment (DJ_*)
+DJ_GENRE=electronic     # electronic, rock, hiphop, pop, jazz, classical, chill
+DJ_INTENSITY=0.5        # 0.1 to 1.0, how big the moves are
+DJ_SENSITIVITY=0.6      # 0.2 to 1.0, how easily a beat counts
+DJ_REACT_TO_DROPS=1     # 0 to skip the drop moves
+DJ_AUDIO_DEVICE=-1      # input device number, -1 for the default`,
 
     troubleshooting: [
       {
@@ -246,16 +240,11 @@ BEAT_SYNC = True`,
       {
         problem: "Movements lag behind music",
         solution:
-          "Reduce the FFT window size in config.py for lower latency. Trade-off is less frequency resolution.",
-      },
-      {
-        problem: "LEDs not changing",
-        solution:
-          "LED control requires the physical robot. In simulation mode, LED changes are logged but not visible.",
+          "Set DJ_CHUNK_SIZE=1024 (the default is 2048). It reacts sooner but tells the frequencies apart less well.",
       },
     ],
 
-    techStack: ["Python", "Gradio", "NumPy", "librosa", "Reachy SDK"],
+    techStack: ["Python", "NumPy", "FastAPI", "React", "Reachy SDK"],
 
     journalEntries: ["dj-reactor-start"],
     timelineNodes: ["dj-reactor-start"],
@@ -353,7 +342,7 @@ BEAT_SYNC = True`,
 
     prerequisites: [
       "Reachy Mini Lite (physical robot)",
-      "Python 3.10+",
+      "Python 3.11+",
       "An OpenAI-compatible endpoint for chat + speech (your own gateway or provider)",
       "Reachy daemon running on port 8000",
     ],

@@ -1,20 +1,20 @@
 # Integrations & Apps
 
-Reachy Mini is designed for AI Builders. Here's how to integrate LLMs and share your work.
+How to connect a language model, use the robot from other languages, and share an app.
 
 ## Building an App
 
-CLI tool to generate, check and publish Apps (compatible with Hugging Face Spaces):
+The SDK comes with a command that creates, checks and publishes an app:
 
 ```bash
-reachy-mini-make-app my_app_name
+reachy-mini-app-assistant create my_app
 ```
 
 See: [Make and Publish Reachy Mini Apps](https://huggingface.co/blog/pollen-robotics/make-and-publish-your-reachy-mini-apps)
 
 ## HTTP & WebSocket API
 
-Building a dashboard or non-Python controller? The Daemon exposes full control via REST.
+The daemon has a REST API, so you can control the robot from any language.
 
 | Endpoint | Description |
 |----------|-------------|

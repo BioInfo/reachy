@@ -1,12 +1,13 @@
-import { Metadata } from "next";
+import { pageMeta } from "@/lib/page-meta";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { AboutContent } from "./about-content";
 
-export const metadata: Metadata = {
-  title: "About | runreachyrun",
-  description: "Who Justin Johnson is, and why he's building with a Reachy Mini Lite robot and Claude Code.",
-};
+export const metadata = pageMeta(
+  "/about",
+  "About",
+  "Who Justin Johnson is, and why he's building with a Reachy Mini Lite robot and Claude Code."
+);
 
 export default function AboutPage() {
   return (

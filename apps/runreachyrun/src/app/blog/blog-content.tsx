@@ -219,7 +219,7 @@ export function BlogContent({ posts }: BlogContentProps) {
             href="https://rundatarun.io"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[var(--accent-cyan)] hover:underline"
+            className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline"
           >
             rundatarun.io
           </a>.

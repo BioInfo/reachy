@@ -126,7 +126,7 @@ async function main() {
 He writes the Run Data Run newsletter and the AIXplore technical blog.
 Deep technical background in genomics, computational biology, data science, and AI/ML.
 He builds apps for a Reachy Mini Lite robot, and this website, with Claude Code.
-Twitter: @bioinfo, Bluesky: justinhjohnson.com, LinkedIn: justinhaywardjohnson
+X: @builderleader, Bluesky: justinhjohnson.com, LinkedIn: justinhaywardjohnson
 He writes about AI and data science at rundatarun.io.`,
     metadata: {
       url: "/about",

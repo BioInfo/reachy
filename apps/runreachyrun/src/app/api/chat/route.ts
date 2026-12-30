@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
+import { checkRateLimit, visitorId } from "@/lib/rate-limit";
 
 const SYSTEM_PROMPT = `You are a helpful assistant for runreachyrun.com, a website documenting the development of Reachy Mini Lite robot projects.
 
@@ -24,6 +25,14 @@ const MAX_MESSAGE_LENGTH = 2000;
 const MAX_CONTEXT_LENGTH = 6000;
 
 export async function POST(req: NextRequest) {
+  const wait = checkRateLimit(visitorId(req.headers));
+  if (wait > 0) {
+    return NextResponse.json(
+      { error: "That's a lot of questions. Try again in a few minutes." },
+      { status: 429, headers: { "Retry-After": String(wait) } }
+    );
+  }
+
   let body: { message?: unknown; context?: unknown } | null;
   try {
     body = await req.json();

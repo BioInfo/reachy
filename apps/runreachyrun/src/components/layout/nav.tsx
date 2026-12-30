@@ -50,7 +50,7 @@ export function Nav() {
           >
             <Image
               src="/logo.png"
-              alt="runreachyrun"
+              alt=""
               width={32}
               height={32}
               className="w-full h-full object-cover"
@@ -62,7 +62,7 @@ export function Nav() {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-1">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -120,15 +120,18 @@ export function Nav() {
           {/* Theme Toggle */}
           <ThemeToggle />
 
-          <SignalBadge variant="cyan" pulse className="hidden sm:inline-flex">
-            building
-          </SignalBadge>
+          <span className="hidden lg:inline-flex">
+            <SignalBadge variant="cyan" pulse>
+              building
+            </SignalBadge>
+          </span>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-            aria-label="Toggle menu"
+            className="lg:hidden p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            aria-label="Menu"
+            aria-expanded={isMenuOpen}
           >
             <svg
               width="24"
@@ -165,7 +168,7 @@ export function Nav() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/95 backdrop-blur-md overflow-hidden"
+            className="lg:hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/95 backdrop-blur-md overflow-hidden"
           >
             <div className="px-4 py-4 space-y-1">
               {navItems.map((item) => {

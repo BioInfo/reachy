@@ -26,7 +26,7 @@ export const upcomingPosts: UpcomingPost[] = [
   {
     title: "How DJ Reactor Dances",
     status: "idea",
-    hook: "Real-time beat detection with 50ms latency on a $200 robot",
+    hook: "A small desk robot that finds the beat and dances to it",
     angle: "FFT analysis, the dance moves, and why the antennas do so much of the work",
   },
   {

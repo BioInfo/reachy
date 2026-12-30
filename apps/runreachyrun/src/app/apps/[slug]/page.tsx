@@ -225,9 +225,9 @@ export default function AppDetailPage() {
                 <div className="mb-4 flex justify-center text-[var(--accent-cyan)]">
                   <Icon name={app.icon} size={48} strokeWidth={1.5} />
                 </div>
-                <h3 className="text-lg font-mono text-[var(--text-primary)] mb-2">
+                <h2 className="text-lg font-mono text-[var(--text-primary)] mb-2">
                   No Demo Yet
-                </h3>
+                </h2>
                 <p className="text-[var(--text-muted)] max-w-md mx-auto">
                   {app.status === "coming-soon"
                     ? "This app is still being planned."
@@ -368,14 +368,14 @@ export default function AppDetailPage() {
             {/* Tab Content */}
             <Card className="p-5">
               {activeTab === "quickstart" && (
-                <pre className="font-mono text-sm text-[var(--text-secondary)] whitespace-pre-wrap overflow-x-auto">
+                <pre tabIndex={0} className="font-mono text-sm text-[var(--text-secondary)] whitespace-pre-wrap overflow-x-auto">
                   {app.quickStart}
                 </pre>
               )}
 
               {activeTab === "config" && (
                 app.configuration ? (
-                  <pre className="font-mono text-sm text-[var(--text-secondary)] whitespace-pre-wrap overflow-x-auto">
+                  <pre tabIndex={0} className="font-mono text-sm text-[var(--text-secondary)] whitespace-pre-wrap overflow-x-auto">
                     {app.configuration}
                   </pre>
                 ) : (

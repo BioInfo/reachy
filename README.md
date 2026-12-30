@@ -2,15 +2,15 @@
   <img src="assets/banner.png" alt="Reachy Mini" width="600"/>
 </p>
 
-<h1 align="center">Reachy Mini Apps & Development</h1>
+<h1 align="center">Reachy Mini Apps</h1>
 
 <p align="center">
-  <strong>Custom apps and experiments for the Reachy Mini Lite robot</strong>
+  Three apps for the Reachy Mini desk robot, for people who own one or want to try it in simulation.
 </p>
 
 <p align="center">
-  <a href="https://runreachyrun.com"><img src="https://img.shields.io/badge/Blog-runreachyrun.com-00d4aa?style=for-the-badge" alt="Blog"></a>
-  <a href="https://huggingface.co/spaces/pollen-robotics/Reachy_Mini"><img src="https://img.shields.io/badge/Official_App_Store-HuggingFace-yellow?style=for-the-badge" alt="App Store"></a>
+  <a href="https://www.runreachyrun.com"><img src="https://img.shields.io/badge/Site-runreachyrun.com-00d4aa?style=for-the-badge" alt="runreachyrun.com"></a>
+  <a href="https://huggingface.co/spaces/pollen-robotics/Reachy_Mini"><img src="https://img.shields.io/badge/Reachy_Mini-App_Store-yellow?style=for-the-badge" alt="App Store"></a>
 </p>
 
 <p align="center">
@@ -20,145 +20,113 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10--3.13-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white" alt="Python">
   <img src="https://img.shields.io/badge/Robot-Reachy%20Mini%20Lite-00d4aa" alt="Robot">
   <img src="https://img.shields.io/badge/License-MIT-yellow" alt="License">
 </p>
 
 ---
 
-## What's Here
-
-Three apps accepted into the [official Pollen Robotics app store](https://huggingface.co/spaces/pollen-robotics/Reachy_Mini), plus documentation and examples for building your own.
-
-| App | Description | Install |
-|:----|:------------|:--------|
-| [**Focus Guardian**](apps/focus-guardian/) | Productivity body-double with Pomodoro timer | `pip install git+https://huggingface.co/spaces/RyeCatcher/focus_guardian` |
-| [**DJ Reactor**](apps/dj-reactor/) | Audio-reactive robot that dances to music | `pip install git+https://huggingface.co/spaces/RyeCatcher/dj_reactor` |
-| [**Echo**](apps/echo/) | Companion robot with memory and proactive behaviors | `pip install git+https://huggingface.co/spaces/RyeCatcher/echo` |
-
----
-
 ## Apps
+
+You can install all three from Hugging Face.
+
+| App | What it does | Install |
+|:----|:-------------|:--------|
+| [**Focus Guardian**](apps/focus-guardian/) | Sits with you while you work and nudges you when you leave your desk | `pip install git+https://huggingface.co/spaces/RyeCatcher/focus_guardian` |
+| [**DJ Reactor**](apps/dj-reactor/) | Dances to your music | `pip install git+https://huggingface.co/spaces/RyeCatcher/dj_reactor` |
+| [**Hey, Reachy**](apps/hey-reachy/) | Listens for a wake word, then talks with you | `pip install git+https://huggingface.co/spaces/RyeCatcher/hey_reachy` |
 
 ### Focus Guardian
 
-<p>
-  <a href="https://huggingface.co/spaces/RyeCatcher/focus_guardian"><img src="https://img.shields.io/badge/HuggingFace-Focus_Guardian-yellow?logo=huggingface" alt="HuggingFace"></a>
-</p>
-
-A productivity body-double that watches you work. Reachy provides gentle accountability through presence, celebrates completed sessions, and reminds you to take breaks.
-
-- Pomodoro-style focus sessions (5-60 minutes)
-- Robot expressions change based on your focus state
-- Break reminders with stretch suggestions
-- Session completion celebrations
+- Focus sessions of 5 to 60 minutes, then a break
+- Watches for movement where you sit, using the robot's camera
+- Nudges you when you've been gone for a few seconds
+- Celebrates when you finish
 
 ### DJ Reactor
 
-<p>
-  <a href="https://huggingface.co/spaces/RyeCatcher/dj_reactor"><img src="https://img.shields.io/badge/HuggingFace-DJ_Reactor-yellow?logo=huggingface" alt="HuggingFace"></a>
-</p>
+- Finds the beat and its speed as the music plays
+- Bass sways the body, mids move the head, treble bounces the antennas
+- Seven genres, each with its own way of moving
+- Plays along with your microphone, or with your computer's own sound through [BlackHole](https://existential.audio/blackhole/)
 
-Make Reachy dance to music in real-time. Audio analysis drives synchronized head movements, antenna wiggles, and body sway.
+### Hey, Reachy
 
-- Real-time beat detection and BPM estimation
-- 7 genre presets (EDM, Hip-Hop, Classical, etc.)
-- Bass/mid/treble frequency visualization
-- Works with any audio source via BlackHole
+- The wake word runs on your machine and needs no account
+- Works with any OpenAI-compatible model and speech endpoint. You bring your own.
+- Answers from the robot's speaker and nods while it talks
 
-### Echo
-
-<p>
-  <a href="https://huggingface.co/spaces/RyeCatcher/echo"><img src="https://img.shields.io/badge/HuggingFace-Echo-yellow?logo=huggingface" alt="HuggingFace"></a>
-</p>
-
-A companion robot that remembers you and grows with you. Echo builds a relationship through persistent memory and proactive behaviors.
-
-- Persistent memory across sessions (remembers your name, preferences, conversations)
-- Proactive behaviors (morning greetings, break reminders, build celebrations)
-- 18+ LLM models via LiteLLM (Cerebras, OpenRouter, local Ollama)
-- Voice input/output support
+It started as an app called Echo. The old code is in [`apps/hey-reachy/legacy_v1`](apps/hey-reachy/legacy_v1/) for reference and doesn't run.
 
 ---
 
-## Quick Start
+## Quick start
 
 ### Prerequisites
 
 - macOS or Linux
-- Python 3.10 - 3.13
+- [Git LFS](https://git-lfs.com)
+- Python 3.11 or newer
 - [Reachy Mini Desktop App](https://github.com/pollen-robotics/reachy-mini-desktop-app) (optional)
 
 ### Setup
 
 ```bash
-# Clone this repo
-git clone https://github.com/BioInfo/reachy.git
-cd reachy
-
-# Create virtual environment
-python3.12 -m venv venv
+# Create a virtual environment
+python3 -m venv venv
 source venv/bin/activate
 
-# Install SDK with simulation
+# Install the robot's SDK, with the simulator
 pip install "reachy-mini[mujoco]"
 ```
 
-### Run an App
+### Run an app
 
 ```bash
 # Install an app
 pip install git+https://huggingface.co/spaces/RyeCatcher/dj_reactor
 
-# Start the daemon
+# Start the daemon (the program that talks to the robot)
 python -m reachy_mini.daemon.app.main --sim --headless
 
 # Open dashboard at http://localhost:8000
 # Find the app under "Applications"
 ```
 
-### Physical Robot
+### On the real robot
 
-When your Reachy Mini Lite is connected via USB:
+Plug the robot into its power supply, connect the USB cable, and leave out `--sim`:
 
 ```bash
-# No --sim flag = physical robot
-python -m reachy_mini.daemon.app.main --headless
+reachy-mini-daemon
 ```
 
-Same code works for simulation and hardware.
+The same code works in simulation and on the robot.
 
 ---
 
-## Building in Public
+## The build log
 
-This project is documented at [**runreachyrun.com**](https://runreachyrun.com):
-
-- **Timeline** — Milestones and progress updates
-- **Journal** — Detailed development notes
-- **Claude Sessions** — AI-assisted development logs
-- **Blog** — Longer-form posts about the journey
-
-Follow along as I build apps with help from Claude Code.
+[runreachyrun.com](https://www.runreachyrun.com) has the timeline, my notes from each session, and the prompts I used with Claude Code. Its code is in [`apps/runreachyrun`](apps/runreachyrun/).
 
 ---
 
 ## Documentation
 
-| Document | Description |
-|:---------|:------------|
-| [Quick API Cheatsheet](docs/README.md) | Common patterns at a glance |
-| [Python SDK Reference](docs/sdk/python-sdk.md) | Full API documentation |
-| [Core Concepts](docs/sdk/core-concepts.md) | Architecture & coordinates |
-| [Publishing Apps](docs/publishing-reachy-apps.md) | HuggingFace deployment guide |
-| [Troubleshooting](docs/troubleshooting.md) | Common issues & fixes |
+| Document | What's in it |
+|:---------|:-------------|
+| [API cheatsheet](docs/README.md) | The calls you'll use most |
+| [Python SDK](docs/sdk/python-sdk.md) | Movement, camera, sound and recording |
+| [Core concepts](docs/sdk/core-concepts.md) | How the parts fit together, and the safe limits |
+| [Publishing apps](docs/publishing-reachy-apps.md) | Putting your app on Hugging Face |
+| [Troubleshooting](docs/troubleshooting.md) | Common problems and fixes |
 
 ---
 
-## Code Examples
+## Code examples
 
-### Basic Movement
+### Move the robot
 
 ```python
 from reachy_mini import ReachyMini
@@ -176,13 +144,13 @@ with ReachyMini() as mini:
     mini.goto_target(antennas=[-0.6, 0.6], duration=0.3)
 ```
 
-### Create Your Own App
+### Make your own app
 
 ```bash
-reachy-mini-make-app my_awesome_app
+reachy-mini-app-assistant create my_app
 ```
 
-See [Publishing Apps](docs/publishing-reachy-apps.md) for the full guide.
+See [Publishing Apps](docs/publishing-reachy-apps.md) for the rest.
 
 ---
 
@@ -190,7 +158,7 @@ See [Publishing Apps](docs/publishing-reachy-apps.md) for the full guide.
 
 <table>
   <tr>
-    <td align="center"><a href="https://runreachyrun.com"><img src="https://img.shields.io/badge/Blog-runreachyrun.com-00d4aa" alt="Blog"/></a></td>
+    <td align="center"><a href="https://www.runreachyrun.com"><img src="https://img.shields.io/badge/Site-runreachyrun.com-00d4aa" alt="runreachyrun.com"/></a></td>
     <td align="center"><a href="https://huggingface.co/RyeCatcher"><img src="https://img.shields.io/badge/Apps-HuggingFace-yellow?logo=huggingface" alt="My Apps"/></a></td>
     <td align="center"><a href="https://huggingface.co/spaces/pollen-robotics/Reachy_Mini"><img src="https://img.shields.io/badge/Official-App_Store-blue" alt="App Store"/></a></td>
   </tr>
@@ -203,24 +171,6 @@ See [Publishing Apps](docs/publishing-reachy-apps.md) for the full guide.
 
 ---
 
-## Star History
-
-<a href="https://star-history.com/#BioInfo/reachy&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=BioInfo/reachy&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=BioInfo/reachy&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=BioInfo/reachy&type=Date" />
- </picture>
-</a>
-
----
-
 ## License
 
 MIT © [Justin Johnson](https://github.com/BioInfo)
-
----
-
-<p align="center">
-  <sub>Built with Claude Code — <a href="https://runreachyrun.com">Follow the journey</a></sub>
-</p>

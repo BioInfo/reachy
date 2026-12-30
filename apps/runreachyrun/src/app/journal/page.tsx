@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { Suspense } from "react";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
@@ -6,6 +7,8 @@ import { getAllJournalEntries } from "@/lib/content";
 
 // Revalidate every 5 minutes
 export const revalidate = 300;
+
+export const metadata = pageMeta("/journal", "Journal", "My notes from building Reachy Mini apps.");
 
 export default async function JournalPage() {
   const entries = await getAllJournalEntries();

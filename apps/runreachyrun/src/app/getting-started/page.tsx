@@ -52,7 +52,7 @@ function CodeBlock({ children, title }: { children: string; title?: string }) {
           </span>
         </div>
       )}
-      <pre className="p-4 overflow-x-auto">
+      <pre tabIndex={0} className="p-4 overflow-x-auto">
         <code className="font-mono text-sm text-[var(--text-primary)]">
           {children}
         </code>
@@ -64,8 +64,8 @@ function CodeBlock({ children, title }: { children: string; title?: string }) {
 export default function GettingStartedPage() {
   const prerequisites = [
     { icon: "Monitor", label: "Reachy Mini or Reachy Mini Lite", required: true },
-    { icon: "Cable", label: "USB-C cable (for Lite)", required: true },
-    { icon: "Cpu", label: "Python 3.10+ installed", required: true },
+    { icon: "Cable", label: "Power supply and USB-C cable (for Lite)", required: true },
+    { icon: "Cpu", label: "Python 3.11 or newer", required: true },
     { icon: "Terminal", label: "Terminal access", required: true },
     { icon: "Wifi", label: "Network connection (for apps)", required: false },
   ];
@@ -77,8 +77,9 @@ export default function GettingStartedPage() {
       content: (
         <>
           <p>
-            Connect Reachy Mini Lite to your computer via USB-C. The robot should
-            power on by itself, and you&apos;ll see the antenna LEDs light up.
+            Plug Reachy Mini Lite into a wall outlet with its own power supply, then
+            connect it to your computer with the USB cable. The motors need the power
+            supply; USB alone isn&apos;t enough.
           </p>
           <p className="mt-2">
             <strong className="text-[var(--text-primary)]">Reachy Mini (Full):</strong>{" "}
@@ -96,7 +97,7 @@ export default function GettingStartedPage() {
             Create a virtual environment and install the Reachy Mini SDK:
           </p>
           <CodeBlock title="terminal">
-{`python -m venv venv
+{`python3 -m venv venv
 source venv/bin/activate  # On Windows: venv\\Scripts\\activate
 pip install reachy-mini`}
           </CodeBlock>
@@ -124,7 +125,7 @@ python -m reachy_mini.daemon.app.main --fastapi-port 8000`}
               href="http://localhost:8000"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--accent-cyan)] hover:underline"
+              className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline"
             >
               localhost:8000
             </a>{" "}
@@ -154,15 +155,15 @@ with ReachyMini() as mini:
 
     # Nod hello
     mini.goto_target(
-        head=create_head_pose(z=15, degrees=True),
+        head=create_head_pose(pitch=15, degrees=True),
         duration=0.5
     )
     mini.goto_target(
-        head=create_head_pose(z=-15, degrees=True),
+        head=create_head_pose(pitch=-15, degrees=True),
         duration=0.5
     )
     mini.goto_target(
-        head=create_head_pose(z=0, degrees=True),
+        head=create_head_pose(),
         duration=0.5
     )`}
           </CodeBlock>
@@ -202,16 +203,17 @@ pip install "dj_reactor @ git+https://huggingface.co/spaces/RyeCatcher/dj_reacto
       content: (
         <>
           <p className="mb-3">
-            Start from the official template:
+            The SDK can create a new app for you:
           </p>
           <CodeBlock title="terminal">
-{`git clone https://github.com/pollen-robotics/reachy_mini_app_example
-cd reachy_mini_app_example
+{`reachy-mini-app-assistant create my_app
+cd my_app
 pip install -e .`}
           </CodeBlock>
           <p className="mt-3">
-            Apps are Gradio interfaces that receive robot control via props. See the{" "}
-            <Link href="/apps" className="text-[var(--accent-cyan)] hover:underline">
+            An app is a Python class with a <code className="px-1.5 py-0.5 bg-[var(--bg-tertiary)] rounded text-[var(--accent-cyan)] font-mono text-xs">run()</code>{" "}
+            method. It gets the robot as an argument, and it can have its own web page. See the{" "}
+            <Link href="/apps" className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline">
               Apps page
             </Link>{" "}
             for examples.
@@ -245,7 +247,7 @@ pip install -e .`}
     {
       problem: "Robot doesn't move",
       solution:
-        "Check daemon logs for errors. Verify the robot is powered (antenna LEDs on).",
+        "Check daemon logs for errors. Make sure the power supply is plugged in, because USB alone can't run the motors.",
     },
   ];
 

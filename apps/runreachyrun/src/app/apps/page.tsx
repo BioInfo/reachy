@@ -84,7 +84,7 @@ export default function AppsPage() {
                   </div>
                 </div>
                 <p className="text-sm text-[var(--text-secondary)] mb-4">
-                  A robot that sits with you while you work and notices when you drift off.
+                  A robot that sits with you while you work and notices when you leave your desk.
                 </p>
                 <a
                   href="https://huggingface.co/spaces/RyeCatcher/focus_guardian"

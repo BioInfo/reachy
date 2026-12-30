@@ -343,12 +343,12 @@ function MarkdownContent({ content }: { content: string }) {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--accent-cyan)] hover:underline break-words"
+                className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline break-words"
               >
                 {children}
               </a>
             ) : (
-              <Link href={href || "#"} className="text-[var(--accent-cyan)] hover:underline">
+              <Link href={href || "#"} className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline">
                 {children}
               </Link>
             );

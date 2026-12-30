@@ -51,7 +51,7 @@ export function CookieConsent() {
                     This helps improve the experience. No personal data is sold or shared with third parties.{" "}
                     <Link
                       href="/privacy"
-                      className="text-[var(--accent-cyan)] hover:underline"
+                      className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline"
                     >
                       Learn more
                     </Link>

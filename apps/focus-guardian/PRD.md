@@ -251,6 +251,6 @@ A physical robot companion that:
 
 ### References
 
-- [Body Doubling for ADHD](https://www.additudemag.com/body-doubling-adhd-productivity/)
-- [Pomodoro Technique](https://francescocirillo.com/products/the-pomodoro-technique)
+- [Body Doubling for ADHD](https://en.wikipedia.org/wiki/Body_doubling)
+- [Pomodoro Technique](https://www.pomodorotechnique.com/)
 - [Reachy Mini Documentation](https://docs.pollen-robotics.com/)

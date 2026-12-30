@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import ReactMarkdown, { type Components } from "react-markdown";
@@ -48,10 +49,7 @@ export async function generateMetadata({
     return { title: "Entry not found | runreachyrun" };
   }
 
-  return {
-    title: `${entry.title} | runreachyrun`,
-    description: entry.summary,
-  };
+  return pageMeta(`/journal/${slug}`, entry.title, entry.summary);
 }
 
 export default async function JournalEntryPage({
@@ -262,7 +260,7 @@ const markdownComponents: Components = {
     <strong className="font-semibold text-[var(--text-primary)]">{children}</strong>
   ),
   a: ({ href, children }) => (
-    <a href={href} className="text-[var(--accent-cyan)] hover:underline break-words">{children}</a>
+    <a href={href} className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline break-words">{children}</a>
   ),
   ul: ({ children }) => (
     <ul className="my-4 space-y-2 list-disc pl-5 text-[var(--text-secondary)]">{children}</ul>
@@ -282,7 +280,7 @@ const markdownComponents: Components = {
     </code>
   ),
   pre: ({ children }) => (
-    <pre className="bg-[var(--bg-tertiary)] border border-[var(--border-subtle)] rounded-lg p-4 overflow-x-auto my-6 font-mono text-sm text-[var(--text-primary)] [&>code]:p-0 [&>code]:text-[var(--text-primary)] [&>code]:break-normal">
+    <pre tabIndex={0} className="bg-[var(--bg-tertiary)] border border-[var(--border-subtle)] rounded-lg p-4 overflow-x-auto my-6 font-mono text-sm text-[var(--text-primary)] [&>code]:p-0 [&>code]:text-[var(--text-primary)] [&>code]:break-normal">
       {children}
     </pre>
   ),

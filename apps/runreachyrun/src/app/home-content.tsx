@@ -200,7 +200,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-[var(--accent-cyan)]" />
                   <span className="text-[var(--text-secondary)]">
-                    6 degrees of freedom (body, head, antennas)
+                    Nine motors: one in the body, six in the neck, one in each antenna
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
@@ -315,7 +315,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
                 href="https://www.pollen-robotics.com/reachy-mini/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--accent-cyan)] hover:underline"
+                className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline"
               >
                 Reachy Mini Lite
               </a>{" "}
@@ -426,7 +426,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
                     I write about AI and data science at{" "}
                     <a
                       href="https://rundatarun.io"
-                      className="text-[var(--accent-cyan)] hover:underline"
+                      className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline"
                     >
                       rundatarun.io
                     </a>

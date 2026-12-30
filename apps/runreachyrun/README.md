@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# runreachyrun.com
 
-## Getting Started
+The site at [www.runreachyrun.com](https://www.runreachyrun.com): a build log for my Reachy Mini Lite robot and the apps I write for it. It's a Next.js app on Vercel. A push to `main` puts it live.
 
-First, run the development server:
+## Run it
+
+You need Node 22.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Folder | What's in it |
+|--------|--------------|
+| `src/content/` | the words: apps, journal, blog, timeline and Claude sessions |
+| `src/app/` | the pages, and the chat and GitHub endpoints |
+| `src/lib/rag/` | the search behind the chat |
+| `public/data/` | the text and vectors that search reads |
 
-## Learn More
+## The chat
 
-To learn more about Next.js, take a look at the following resources:
+It needs `OPENROUTER_API_KEY`. Without one, the site works and the chat says it isn't set up. Each visitor can ask 15 questions in 10 minutes.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+After you change the words in `src/content/`, rebuild its search data:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx tsx scripts/extract-content.ts
+python scripts/embed.py   # needs sentence-transformers and a Mac with Apple silicon
+```

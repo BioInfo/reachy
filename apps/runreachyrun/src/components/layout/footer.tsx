@@ -11,9 +11,9 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand */}
           <div>
-            <h3 className="font-mono text-lg font-medium text-[var(--text-primary)] mb-3">
+            <h2 className="font-mono text-lg font-medium text-[var(--text-primary)] mb-3">
               runreachyrun
-            </h3>
+            </h2>
             <p className="text-[var(--text-secondary)] text-sm leading-relaxed">
               A build log for my Reachy Mini Lite robot.
             </p>
@@ -21,9 +21,9 @@ export function Footer() {
 
           {/* Links */}
           <div>
-            <h4 className="font-mono text-sm font-medium text-[var(--text-muted)] uppercase tracking-wider mb-3">
+            <h3 className="font-mono text-sm font-medium text-[var(--text-muted)] uppercase tracking-wider mb-3">
               Explore
-            </h4>
+            </h3>
             <ul className="space-y-2">
               <li>
                 <a
@@ -62,9 +62,9 @@ export function Footer() {
 
           {/* External */}
           <div>
-            <h4 className="font-mono text-sm font-medium text-[var(--text-muted)] uppercase tracking-wider mb-3">
+            <h3 className="font-mono text-sm font-medium text-[var(--text-muted)] uppercase tracking-wider mb-3">
               Connect
-            </h4>
+            </h3>
             <ul className="space-y-2">
               <li>
                 <a
@@ -88,12 +88,12 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://twitter.com/bioinfo"
+                  href="https://x.com/builderleader"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[var(--text-secondary)] hover:text-[var(--accent-cyan)] transition-colors text-sm"
                 >
-                  Twitter
+                  X
                 </a>
               </li>
               <li>

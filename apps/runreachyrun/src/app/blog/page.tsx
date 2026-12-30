@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { Suspense } from "react";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
@@ -6,6 +7,8 @@ import { getAllBlogPosts } from "@/lib/content";
 
 // Revalidate every 5 minutes
 export const revalidate = 300;
+
+export const metadata = pageMeta("/blog", "Blog", "Longer posts about the robot and the apps I write for it.");
 
 export default async function BlogPage() {
   const posts = await getAllBlogPosts();

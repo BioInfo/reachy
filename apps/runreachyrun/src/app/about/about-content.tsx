@@ -72,7 +72,7 @@ export function AboutContent() {
               href="https://www.pollen-robotics.com/reachy-mini/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--accent-cyan)] hover:underline"
+              className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline"
             >
               Reachy Mini Lite
             </a>
@@ -81,7 +81,7 @@ export function AboutContent() {
               href="https://claude.ai/claude-code"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[var(--accent-cyan)] hover:underline"
+              className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline"
             >
               Claude Code
             </a>
@@ -145,12 +145,12 @@ export function AboutContent() {
             <span className="text-[var(--text-muted)]">→</span>
           </a>
           <a
-            href="https://twitter.com/bioinfo"
+            href="https://x.com/builderleader"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2 text-sm font-mono text-[var(--text-primary)] bg-[var(--bg-tertiary)] border border-[var(--border-default)] rounded-lg hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)] transition-colors"
           >
-            X / Twitter
+            X
             <span className="text-[var(--text-muted)]">→</span>
           </a>
           <a

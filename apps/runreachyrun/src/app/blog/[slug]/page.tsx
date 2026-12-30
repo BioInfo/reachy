@@ -1,3 +1,4 @@
+import { pageMeta } from "@/lib/page-meta";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Nav } from "@/components/layout/nav";
@@ -24,6 +25,12 @@ export const dynamicParams = false;
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
+}
+
+export async function generateMetadata({ params }: BlogPostPageProps) {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+  return post ? pageMeta(`/blog/${slug}`, post.title, post.summary) : {};
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -112,7 +119,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     href={`https://${post.crossPostedTo}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[var(--accent-cyan)] hover:underline"
+                    className="text-[var(--accent-cyan)] underline underline-offset-2 hover:no-underline"
                   >
                     {post.crossPostedTo}
                   </a>

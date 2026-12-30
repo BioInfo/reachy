@@ -1,12 +1,12 @@
 # Reachy Mini App Roadmap
 
-Planning documents for Reachy Mini application development.
+Old planning notes and app ideas.
 
 ---
 
 ## Reachy Companion (Conversation App)
 
-**Status:** Planning Phase | **Created:** 2025-12-20
+Written in December 2025, before the first version. The app that came out of it is [Hey, Reachy](../../apps/hey-reachy/).
 
 > A robot on your desk should feel like a presence, not a tool. It should know you, grow with you, and add moments of delight to your day.
 
@@ -20,13 +20,13 @@ Planning documents for Reachy Mini application development.
 
 | File | Purpose |
 |------|---------|
-| [00-vision.md](00-vision.md) | Core thesis and what makes this special |
-| [01-gap-analysis.md](01-gap-analysis.md) | Analysis of Pollen app and opportunities |
-| [02-feature-candidates.md](02-feature-candidates.md) | All features, tiered by priority |
-| [03-technical-architecture.md](03-technical-architecture.md) | Provider abstraction, memory system, proactive engine |
-| [04-phased-roadmap.md](04-phased-roadmap.md) | MVP and future phase breakdown |
-| [05-risks-and-mitigations.md](05-risks-and-mitigations.md) | What could go wrong |
-| [06-viral-factors.md](06-viral-factors.md) | What makes this shareable |
+| [00-vision.md](companion/00-vision.md) | Core thesis and what makes this special |
+| [01-gap-analysis.md](companion/01-gap-analysis.md) | Analysis of Pollen app and opportunities |
+| [02-feature-candidates.md](companion/02-feature-candidates.md) | All features, tiered by priority |
+| [03-technical-architecture.md](companion/03-technical-architecture.md) | Provider abstraction, memory system, proactive engine |
+| [04-phased-roadmap.md](companion/04-phased-roadmap.md) | MVP and future phase breakdown |
+| [05-risks-and-mitigations.md](companion/05-risks-and-mitigations.md) | What could go wrong |
+| [06-viral-factors.md](companion/06-viral-factors.md) | What makes this shareable |
 
 ---
 

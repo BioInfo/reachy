@@ -1,6 +1,6 @@
 # Publishing Reachy Mini Apps to HuggingFace
 
-Guide for converting apps to the ReachyMiniApp format and publishing to HuggingFace Spaces for inclusion in the Pollen Robotics ecosystem.
+How to turn your code into a Reachy Mini app and put it on Hugging Face, so other people can install it.
 
 ---
 
@@ -41,6 +41,7 @@ my_reachy_app/
 ```python
 # reachy_mini_my_app/main.py
 import threading
+import time
 from reachy_mini import ReachyMini, ReachyMiniApp
 
 class MyApp(ReachyMiniApp):
@@ -72,7 +73,7 @@ build-backend = "setuptools.build_meta"
 name = "reachy_mini_my_app"
 version = "0.1.0"
 description = "My Reachy Mini App"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "reachy-mini>=1.0.0",
     # Add your dependencies
@@ -111,19 +112,8 @@ Use the standard layout with:
 - **Install section**: Numbered steps with code blocks
 - **How it works**: 4-step workflow diagram
 - **About section**: Brief description
-- **Footer links**: runreachyrun.com | HuggingFace | @bioinfo | Reachy Mini
 
-Reference implementation: `apps/focus-guardian-hf/index.html`
-
-Design tokens (match runreachyrun.com):
-```css
---bg-primary: #0d0d0f;
---accent-cyan: #00ffd5;
---accent-amber: #ffaa00;
---accent-purple: #667eea;
-font-family: 'JetBrains Mono', monospace;  /* headings */
-font-family: 'Inter', sans-serif;          /* body */
-```
+Example: [`apps/focus-guardian/index.html`](../apps/focus-guardian/index.html)
 
 ---
 
@@ -301,7 +291,3 @@ open http://localhost:8000
 - [Reachy Mini SDK](https://github.com/pollen-robotics/reachy_mini)
 - [Example Apps](https://github.com/pollen-robotics/reachy_mini_app_example)
 - [Pollen Robotics on HuggingFace](https://huggingface.co/pollen-robotics)
-
----
-
-*Last updated: 2025-12-21*

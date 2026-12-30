@@ -43,7 +43,7 @@ const curatedSessions: ClaudeSession[] = [
     goal: "Build a companion app that remembers users across sessions",
     outcome: "success",
     summary:
-      "The first version of Reachy Echo. It remembers you between sessions, can switch between language models, and starts conversations by itself.",
+      "The first version of Reachy Echo. It remembers you between sessions, can switch between language models, and starts conversations by itself. It has since become Hey, Reachy.",
     prompts: [
       {
         prompt: "Most robot assistants forget you exist between sessions. Build something that remembers.",
@@ -449,7 +449,7 @@ function CodeBlock({ snippet }: { snippet: CodeSnippet }) {
           {copied ? "copied!" : "copy"}
         </button>
       </div>
-      <pre className="p-3 bg-[var(--bg-secondary)] overflow-x-auto">
+      <pre tabIndex={0} className="p-3 bg-[var(--bg-secondary)] overflow-x-auto">
         <code className="font-mono text-xs text-[var(--text-secondary)] whitespace-pre">
           {snippet.code}
         </code>

@@ -17,77 +17,51 @@ tags:
 
 # Focus Guardian
 
-A productivity body-double app for Reachy Mini that monitors your presence during deep work sessions and provides physical feedback through expressive robot movements.
+An app for the Reachy Mini robot. Reachy sits with you while you work, notices when you
+leave your desk, and nudges you back.
 
-## Features
+## What it does
 
-- **Pomodoro Timer**: Configurable focus sessions (5-60 minutes, default 25)
-- **Motion-Based Presence Detection**: Detects when you leave your desk via camera
-- **Physical Feedback**: Reachy Mini nudges you with antenna wiggles and head shakes
-- **Sound Effects**: Audio cues for session start, nudges, and completion
-- **Victory Celebration**: Robot performs a dance when you complete a session
-- **Session Statistics**: Track focus time, nudges, and completion
+- **Focus sessions** of 5 to 60 minutes (25 by default), then a break.
+- **Notices when you leave.** It watches for movement in the left 40% of the robot's
+  camera picture, where you sit. No movement for a while counts as away.
+- **Nudges you** with small moves of the head and antennas.
+- **Celebrates** when you finish a session.
+- **Keeps count** of your sessions, focus minutes and nudges.
 
-## How It Works
+You can point it at a vision model instead, which looks at the camera picture to see
+whether you're working. Set `FG_VLM_BASE_URL` and `FG_VLM_MODEL` for that.
 
-1. **Camera**: Captures frames at 2Hz from robot's camera
-2. **Motion Detection**: Analyzes left 40% of frame (where user sits)
-3. **Presence**: Motion = at desk, stillness for 3+ sec = away
-4. **Feedback**: Robot animations triggered by state changes
-
-## Running Locally
-
-### With Reachy Mini Desktop App (Recommended)
-
-1. Install into the desktop app venv:
-```bash
-/Applications/Reachy\ Mini\ Control.app/Contents/Resources/reachy_mini_focus_guardian_venv/bin/pip install /path/to/focus-guardian
-```
-
-2. Launch from Reachy Mini Control dashboard
-
-### With CLI Daemon
+## Running
 
 ```bash
 # Install
-pip install -e /path/to/focus-guardian
+pip install git+https://huggingface.co/spaces/RyeCatcher/focus_guardian
 
-# Start daemon
+# Start the daemon
 reachy-mini-daemon
-
-# App appears in dashboard at http://localhost:8000
 ```
 
-## Configuration
+Open the dashboard at http://localhost:8000, find **Focus Guardian**, and start it. Its own
+page is at http://localhost:7862 while it runs.
 
-| Setting | Default | Description |
-|---------|---------|-------------|
-| Duration | 25 min | Length of focus sessions (5-60 min) |
-| Distraction Threshold | 10 sec | Time away before nudge triggers |
-| Use Camera | On | Enable motion-based presence detection |
-| Robot Position | Right | Where robot sits relative to you |
+From a copy of this repo, run `pip install -e apps/focus-guardian` instead. To get the full web
+page there, build it once: `cd apps/focus-guardian/focus_guardian/web && npm install && npm run build`.
 
-## Files
+## Settings
 
-```
-focus-guardian/
-├── reachy_mini_focus_guardian/
-│   ├── __init__.py
-│   └── main.py          # Main application (ReachyMiniApp)
-├── pyproject.toml       # Package configuration
-├── requirements.txt     # Dependencies
-├── PRD.md              # Product requirements
-├── CLAUDE.md           # AI assistant context
-└── README.md           # This file
-```
+Set these in the environment. The page can change most of them while the app runs.
 
-## Dependencies
-
-- `reachy-mini>=1.0.0` - Reachy Mini SDK
-- `numpy>=1.24.0` - Numerical operations
-- `gradio>=4.0.0` - Web UI
-- `mediapipe>=0.10.0` - Computer vision (fallback)
-- `opencv-python>=4.8.0` - Image processing
+| Setting | Env | Default | Notes |
+|---------|-----|---------|-------|
+| Work | `FG_DURATION_MIN` | 25 | minutes |
+| Break | `FG_BREAK_MIN` | 5 | minutes, 0 for none |
+| Time away before a nudge | `FG_DISTRACTION_GRACE_S` | 5 | seconds |
+| Time between nudges | `FG_NUDGE_COOLDOWN_S` | 20 | seconds |
+| Camera | `FG_CAMERA_ENABLED` | on | off runs it as a timer |
+| Sound | `FG_SOUND_ENABLED` | off | the robot's sounds are loud |
+| Where you sit | `FG_MOTION_ROI_LEFT`, `FG_MOTION_ROI_RIGHT` | 0.0, 0.4 | part of the picture to watch |
+| Page port | `FG_UI_PORT` | 7862 | |
 
 ## License
 

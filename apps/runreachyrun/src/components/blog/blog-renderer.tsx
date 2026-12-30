@@ -43,7 +43,7 @@ function CodeBlock({ code, language }: CodeBlockProps) {
       </div>
       {/* Code content */}
       <div className="overflow-x-auto">
-        <pre className="p-4 text-sm leading-relaxed">
+        <pre tabIndex={0} className="p-4 text-sm leading-relaxed">
           <code className="font-mono text-[var(--text-secondary)]">
             {code}
           </code>
