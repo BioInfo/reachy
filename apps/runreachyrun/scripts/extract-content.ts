@@ -125,11 +125,9 @@ async function main() {
     content: `Justin Johnson built and led an AI Center of Excellence at a Fortune 500 pharmaceutical company, and now leads Applied Data and AI in R&D at an AI-driven biotech.
 He writes the Run Data Run newsletter and the AIXplore technical blog.
 Deep technical background in genomics, computational biology, data science, and AI/ML.
-Building a Reachy Mini Lite robot with Claude Code as pair programmer.
-The recursive collaboration between human and AI is visible throughout - from debugging sessions to code commits.
-Building things to understand them, not just to ship them.
+He builds apps for a Reachy Mini Lite robot, and this website, with Claude Code.
 Twitter: @bioinfo, Bluesky: justinhjohnson.com, LinkedIn: justinhaywardjohnson
-Also writing at rundatarun.io - AI, data science, and robotics content.`,
+He writes about AI and data science at rundatarun.io.`,
     metadata: {
       url: "/about",
     },
@@ -144,49 +142,49 @@ Also writing at rundatarun.io - AI, data science, and robotics content.`,
       id: "hardware-debugging",
       title: "Get physical Reachy Mini running from scratch",
       content:
-        "45 minutes from 'help me get it running' to a talking robot. Debugged sim-vs-hardware daemon modes, serial port locking, and API key storage in real-time. Claude diagnosed the sim-vs-hardware daemon issue, fixed serial port locking with pkill, tested antenna movement, and traced API key validation through source code.",
+        "It took 45 minutes to get from 'help me get it running' to a talking robot. Claude found the daemon was still in simulation mode, freed the locked serial port with pkill, tested the antennas, and traced the API key problem through the source code.",
       date: "2025-12-20",
     },
     {
       id: "huggingface-ecosystem",
       title: "Publish Focus Guardian to HuggingFace Spaces",
       content:
-        "Discovered the Pollen Robotics ecosystem expects dashboard plugins, not standalone apps. Refactored to ReachyMiniApp pattern and learned Spaces serve as distribution points. Apps receive pre-initialized robots and respect stop_event.",
+        "Pollen Robotics wants apps that plug into its dashboard, so the app was rewritten as a ReachyMiniApp. The app is handed a robot that's already connected, and has to stop when stop_event is set. People download it from a HuggingFace Space.",
       date: "2025-12-21",
     },
     {
       id: "dj-reactor-audio",
       title: "Build real-time audio-reactive robot movements",
       content:
-        "Created DJ Reactor with 7 genre presets. Claude designed the audio pipeline architecture with FFT analysis, beat detection, and movement mapping running in parallel threads. Real-time beat detection with ~50ms latency.",
+        "DJ Reactor, with 7 genre presets. Claude designed the audio pipeline, with the FFT, the beat detection and the movement in parallel threads. Beat detection takes about 50ms.",
       date: "2025-12-20",
     },
     {
       id: "design-system",
-      title: "Create unique visual identity for runreachyrun.com",
+      title: "Give runreachyrun.com its own look",
       content:
-        "Developed the signal-inspired design system with dark theme, cyan/amber accents, and animated components. The 'transmission active' motif emerged from discussing what makes robot communication feel distinct.",
+        "A dark theme with cyan and amber accents and animated signal lines.",
       date: "2025-12-21",
     },
     {
       id: "timeline-architecture",
-      title: "Build interactive timeline as site centerpiece",
+      title: "Build the timeline",
       content:
-        "Created expandable timeline nodes with filtering by type and tag, media grids, commit links, and Claude snippet display. Bidirectional linking to journal entries. Progressive disclosure prevents overwhelming users.",
+        "Timeline entries open to show photos, commits and prompts, and you can filter them by type and tag. They link to the journal and back.",
       date: "2025-12-21",
     },
     {
       id: "github-integration",
-      title: "Show live GitHub activity with graceful fallbacks",
+      title: "Show live GitHub activity",
       content:
-        "Built API route with caching, rate limit awareness, and fallback data. Dashboard shows recent commits and repo stats, updating every 5 minutes. Always design for failure - fallback data means site never shows broken state.",
+        "Recent commits and repo stats, updated every 5 minutes, with saved data for when GitHub's API is down.",
       date: "2025-12-21",
     },
     {
       id: "this-page",
-      title: "Create dedicated page documenting Claude Code's role",
+      title: "Make a page about Claude Code's part",
       content:
-        "The recursive nature of AI-assisted development - Claude building the page that documents Claude building the project. Meta documentation capturing prompts and learnings for future sessions.",
+        "The page with the prompts from each session and what Claude Code built.",
       date: "2025-12-21",
     },
   ];

@@ -4,8 +4,8 @@ import { Footer } from "@/components/layout/footer";
 import { AboutContent } from "./about-content";
 
 export const metadata: Metadata = {
-  title: "About — runreachyrun",
-  description: "About Justin Johnson and the Reachy Mini Lite project. Building a robot with Claude Code, documenting the journey in public.",
+  title: "About | runreachyrun",
+  description: "Who Justin Johnson is, and why he's building with a Reachy Mini Lite robot and Claude Code.",
 };
 
 export default function AboutPage() {

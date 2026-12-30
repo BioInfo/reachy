@@ -13,25 +13,25 @@ const upcomingIdeas = [
   {
     title: "Reachy RAG",
     description:
-      "RAG-powered knowledge base for Reachy. Ask questions about the SDK, troubleshooting, or project history. Uses vector search over documentation and session logs.",
+      "Ask about the SDK, a problem you've hit, or the project's history. It searches the docs and my session logs.",
     tags: ["rag", "llm", "knowledge-base", "vector-search"],
   },
   {
     title: "Reachy Talks",
     description:
-      "Voice-activated conversation with LLM integration. Ask Reachy questions, get animated responses.",
+      "Ask Reachy a question out loud and it answers, with movement.",
     tags: ["llm", "voice", "conversation"],
   },
   {
     title: "Emotion Mirror",
     description:
-      "Reachy mirrors your detected emotions using facial expression analysis.",
+      "Reachy reads your face and copies the emotion.",
     tags: ["vision", "emotions", "mirror"],
   },
   {
     title: "Twitch Plays Reachy",
     description:
-      "Let Twitch chat control Reachy's movements and expressions in real-time.",
+      "Twitch chat controls how Reachy moves.",
     tags: ["twitch", "community", "interactive"],
   },
 ];
@@ -52,14 +52,12 @@ export default function AppsPage() {
           >
             <div className="flex items-center gap-3 mb-4">
               <h1 className="text-3xl font-mono font-bold text-[var(--text-primary)]">
-                Apps & Demos
+                Apps
               </h1>
               <SignalBadge variant="cyan">{appsData.length} apps</SignalBadge>
             </div>
             <p className="text-lg text-[var(--text-secondary)] max-w-2xl">
-              Interactive experiments built with Reachy Mini. Each app explores
-              a different aspect of human-robot interaction — productivity,
-              entertainment, utility.
+              What I&apos;ve built for Reachy Mini. You can install any of them on your own robot.
             </p>
           </motion.div>
 
@@ -72,11 +70,8 @@ export default function AppsPage() {
           >
             <div className="flex items-center gap-3 mb-6">
               <h2 className="text-xl font-mono font-medium text-[var(--text-primary)]">
-                Live on HuggingFace
+                On HuggingFace
               </h2>
-              <SignalBadge variant="success" pulse>
-                pip install
-              </SignalBadge>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Card className="p-5">
@@ -86,11 +81,10 @@ export default function AppsPage() {
                   </div>
                   <div>
                     <h3 className="font-medium text-[var(--text-primary)]">Focus Guardian</h3>
-                    <p className="text-xs text-[var(--text-muted)] font-mono">pip install focus_guardian</p>
                   </div>
                 </div>
                 <p className="text-sm text-[var(--text-secondary)] mb-4">
-                  Your robot accountability partner for focused work sessions.
+                  A robot that sits with you while you work and notices when you drift off.
                 </p>
                 <a
                   href="https://huggingface.co/spaces/RyeCatcher/focus_guardian"
@@ -108,11 +102,10 @@ export default function AppsPage() {
                   </div>
                   <div>
                     <h3 className="font-medium text-[var(--text-primary)]">DJ Reactor</h3>
-                    <p className="text-xs text-[var(--text-muted)] font-mono">pip install dj_reactor</p>
                   </div>
                 </div>
                 <p className="text-sm text-[var(--text-secondary)] mb-4">
-                  Reachy reacts to your music with beat-synced movements.
+                  Reachy moves to the beat of your music.
                 </p>
                 <a
                   href="https://huggingface.co/spaces/RyeCatcher/dj_reactor"
@@ -205,9 +198,9 @@ export default function AppsPage() {
           <section className="mb-16">
             <div className="flex items-center gap-3 mb-6">
               <h2 className="text-xl font-mono font-medium text-[var(--text-primary)]">
-                On the Radar
+                Ideas for Later
               </h2>
-              <SignalBadge variant="amber">ideas</SignalBadge>
+              
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {upcomingIdeas.map((idea, index) => (

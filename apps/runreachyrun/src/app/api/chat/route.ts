@@ -6,7 +6,7 @@ const SYSTEM_PROMPT = `You are a helpful assistant for runreachyrun.com, a websi
 Context about the project:
 - Reachy Mini Lite is a small expressive robot from Pollen Robotics
 - The site documents apps like Focus Guardian (productivity body-double), DJ Reactor (audio-reactive movements), and Hey, Reachy (a voice companion you talk to and it talks back)
-- The developer is Justin, who is building and documenting the journey with help from Claude Code
+- The developer is Justin, who builds the apps and this site with help from Claude Code
 - The site includes journal entries, blog posts, a timeline, and documentation of Claude Code collaboration
 
 When answering questions:
@@ -84,7 +84,7 @@ export async function POST(req: NextRequest) {
       max_tokens: 1000,
     });
 
-    const answer = response.choices[0]?.message?.content || "Sorry, I couldn't generate a response.";
+    const answer = response.choices[0]?.message?.content || "I couldn't come up with an answer. Try asking another way.";
 
     return NextResponse.json({ answer });
   } catch (error) {
@@ -93,7 +93,7 @@ export async function POST(req: NextRequest) {
     // Handle rate limiting
     if (error instanceof OpenAI.APIError && error.status === 429) {
       return NextResponse.json(
-        { error: "Rate limited. Please try again in a moment." },
+        { error: "Too many questions right now. Try again in a minute." },
         { status: 429 }
       );
     }

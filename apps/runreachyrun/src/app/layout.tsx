@@ -19,9 +19,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.runreachyrun.com"),
-  title: "runreachyrun — Building a Reachy Mini Lite",
+  title: "runreachyrun: building a Reachy Mini Lite",
   description:
-    "Documenting the journey of building and programming a Reachy Mini Lite robot. Dev journal, build timeline, apps, and experiments.",
+    "Justin Johnson's build log for a Reachy Mini Lite robot: the apps, the session notes and the code.",
   keywords: [
     "Reachy Mini",
     "robotics",
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Justin Johnson" }],
   openGraph: {
-    title: "runreachyrun — Building a Reachy Mini Lite",
+    title: "runreachyrun: building a Reachy Mini Lite",
     description:
-      "Documenting the journey of building and programming a Reachy Mini Lite robot.",
+      "Justin Johnson's build log for a Reachy Mini Lite robot: the apps, the session notes and the code.",
     type: "website",
     locale: "en_US",
     images: [

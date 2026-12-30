@@ -48,9 +48,9 @@ export async function GET() {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>runreachyrun — Building a Reachy Mini Lite</title>
+    <title>runreachyrun: building a Reachy Mini Lite</title>
     <link>${siteUrl}</link>
-    <description>Documenting the journey of building and programming a Reachy Mini Lite robot. Dev journal, build timeline, apps, and experiments.</description>
+    <description>Justin Johnson's build log for a Reachy Mini Lite robot: the apps, the session notes and the code.</description>
     <language>en-us</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml"/>

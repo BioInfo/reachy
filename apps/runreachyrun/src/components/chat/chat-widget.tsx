@@ -202,7 +202,7 @@ export function ChatWidget() {
                     <MessageCircle className="w-8 h-8 text-[var(--accent-cyan)]" />
                   </div>
                   <p className="mb-4 text-[var(--text-secondary)]">
-                    Ask me anything about the Reachy Mini project!
+                    Ask about the robot, the apps or the code.
                   </p>
                   <div className="space-y-2 text-xs max-w-xs mx-auto">
                     <button

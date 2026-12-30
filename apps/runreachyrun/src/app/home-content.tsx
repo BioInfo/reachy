@@ -56,7 +56,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
           </div>
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+        <div className="z-10 max-w-4xl mx-auto px-6 text-center">
           {/* Animated Robot Logo */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -92,7 +92,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <SignalBadge variant="cyan" pulse className="mb-6">
-              transmission active
+              robot build log
             </SignalBadge>
 
             <h1 className="text-4xl sm:text-6xl md:text-8xl font-mono font-bold text-[var(--text-primary)] mb-6 tracking-tight">
@@ -126,8 +126,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.9 }}
             >
-              Building a Reachy Mini Lite robot. Documenting every step — the
-              wins, the failures, and the code in between.
+              I built a Reachy Mini Lite robot, and now I write apps for it with Claude Code.
             </motion.p>
 
             <motion.div
@@ -152,7 +151,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
                 href="/timeline"
                 className="inline-flex items-center gap-2 px-6 py-3 border border-[var(--border-default)] text-[var(--text-primary)] font-mono font-medium rounded-lg hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)] transition-all hover:scale-105"
               >
-                Explore Timeline
+                See the Timeline
               </Link>
             </motion.div>
           </motion.div>
@@ -190,16 +189,12 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
             className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
           >
             <div>
-              <SignalBadge variant="cyan" className="mb-4">
-                interactive
-              </SignalBadge>
+              
               <h2 className="text-2xl md:text-3xl font-mono font-bold text-[var(--text-primary)] mb-4">
                 Meet Reachy Mini
               </h2>
               <p className="text-[var(--text-secondary)] mb-6 leading-relaxed">
-                A desk-sized expressive robot with a rotating body, tilting head,
-                and bouncy antennas. Built for human-robot interaction experiments
-                — productivity apps, entertainment, and beyond.
+                A small desk robot with a rotating body, a tilting head and bouncy antennas, made by Pollen Robotics.
               </p>
               <div className="space-y-3 text-sm">
                 <div className="flex items-center gap-3">
@@ -211,13 +206,13 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-[var(--accent-cyan)]" />
                   <span className="text-[var(--text-secondary)]">
-                    Camera, microphone, speaker built-in
+                    Built-in camera, microphone and speaker
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-2 h-2 rounded-full bg-[var(--accent-cyan)]" />
                   <span className="text-[var(--text-secondary)]">
-                    Python SDK for custom applications
+                    Python SDK for writing your own apps
                   </span>
                 </div>
               </div>
@@ -225,7 +220,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
                 href="/getting-started"
                 className="inline-flex items-center gap-2 mt-8 text-[var(--accent-cyan)] hover:text-[var(--accent-cyan-dim)] font-mono text-sm transition-colors"
               >
-                Get started with Reachy &rarr;
+                Set up your own &rarr;
               </Link>
             </div>
             <motion.div
@@ -253,15 +248,13 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
           <div className="flex items-center justify-between mb-12">
             <div>
               <h2 className="text-2xl font-mono font-bold text-[var(--text-primary)] mb-2">
-                Recent Transmissions
+                Latest from the Build
               </h2>
-              <p className="text-[var(--text-secondary)]">
-                Latest updates from the build
-              </p>
+              
             </div>
             <Link
               href="/timeline"
-              className="text-[var(--accent-cyan)] hover:text-[var(--accent-cyan-dim)] font-mono text-sm transition-colors"
+              className="text-[var(--accent-cyan)] hover:text-[var(--accent-cyan-dim)] font-mono text-sm whitespace-nowrap transition-colors"
             >
               View all &rarr;
             </Link>
@@ -284,10 +277,10 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
                       {formatDate(node.date, { month: "short", day: "numeric" })}
                     </span>
                   </div>
-                  <h3 className="text-lg font-medium text-[var(--text-primary)] mb-2">
+                  <h3 className="text-lg font-medium text-[var(--text-primary)] mb-2" data-copy-ok>
                     {node.title}
                   </h3>
-                  <p className="text-[var(--text-secondary)] text-sm leading-relaxed">
+                  <p className="text-[var(--text-secondary)] text-sm leading-relaxed" data-copy-ok>
                     {node.summary}
                   </p>
                   {node.tags.length > 0 && (
@@ -314,11 +307,10 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-2xl font-mono font-bold text-[var(--text-primary)] mb-4">
-              What is this?
+              What&apos;s on Here
             </h2>
             <p className="text-lg text-[var(--text-secondary)] leading-relaxed">
-              This site documents my journey building apps and experiments with
-              a{" "}
+              I&apos;m building apps for a{" "}
               <a
                 href="https://www.pollen-robotics.com/reachy-mini/"
                 target="_blank"
@@ -327,8 +319,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
               >
                 Reachy Mini Lite
               </a>{" "}
-              robot. Every session, every breakthrough, every failure — captured
-              as it happens.
+              robot, and I keep notes as I go.
             </p>
           </div>
 
@@ -345,8 +336,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
                 Timeline
               </h3>
               <p className="text-sm text-[var(--text-secondary)]">
-                Follow the build chronologically. See what worked and what
-                didn't.
+                The whole build in date order, including what didn&apos;t work.
               </p>
             </div>
 
@@ -362,8 +352,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
                 Journal
               </h3>
               <p className="text-sm text-[var(--text-secondary)]">
-                Raw session notes and decisions. The unpolished reality of
-                building.
+                My notes from each work session.
               </p>
             </div>
 
@@ -379,7 +368,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
                 Apps
               </h3>
               <p className="text-sm text-[var(--text-secondary)]">
-                Interactive demos and HuggingFace Spaces. Try what I've built.
+                Three apps you can install on your own Reachy.
               </p>
             </div>
           </div>
@@ -432,9 +421,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
                 transition={{ duration: 0.4, delay: 0.3 }}
               >
                 <Card className="p-6 sticky top-24">
-                  <p className="font-mono text-sm text-[var(--text-muted)] mb-2">
-                    from rundatarun.io
-                  </p>
+                  
                   <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-4">
                     I write about AI and data science at{" "}
                     <a
@@ -443,7 +430,7 @@ export function HomeContent({ recentTimeline }: HomeContentProps) {
                     >
                       rundatarun.io
                     </a>
-                    . This is the robotics spinoff — same voice, more servos.
+                    . This is the robotics spinoff. Same voice, more servos.
                   </p>
                   <a
                     href="https://www.anthropic.com/claude-code"

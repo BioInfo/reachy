@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import { ResetCookieButton } from "./reset-button";
 
 export const metadata: Metadata = {
-  title: "Privacy & Cookies — runreachyrun",
+  title: "Privacy & Cookies | runreachyrun",
   description: "Privacy policy and cookie information for runreachyrun.com",
 };
 

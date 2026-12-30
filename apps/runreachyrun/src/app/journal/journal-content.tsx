@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { SignalBadge } from "@/components/ui/signal-badge";
 import { JournalCard } from "@/components/journal/journal-card";
 import { JournalFilter } from "@/components/journal/journal-filter";
 import type { JournalEntry } from "@/types";
@@ -42,17 +41,14 @@ export function JournalContent({ entries, availableTags }: JournalContentProps) 
         transition={{ duration: 0.4 }}
         className="mb-12"
       >
-        <SignalBadge variant="amber" pulse className="mb-4">
-          raw notes
-        </SignalBadge>
+        
 
         <h1 className="text-3xl md:text-4xl font-mono font-bold text-[var(--text-primary)] mb-4">
           Dev Journal
         </h1>
 
         <p className="text-lg text-[var(--text-secondary)] max-w-2xl">
-          Unfiltered session notes. The wins, the struggles, and everything in
-          between. This is what building actually looks like.
+          My notes from each session with the robot.
         </p>
       </motion.div>
 

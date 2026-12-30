@@ -1,4 +1,13 @@
 import {
+  AudioLines,
+  Box,
+  Cable,
+  GitBranch,
+  Layers,
+  Mic,
+  Monitor,
+  Search,
+  Volume2,
   Activity,
   AudioWaveform,
   BarChart3,
@@ -49,6 +58,15 @@ import {
 } from "lucide-react";
 
 const iconMap: Record<string, LucideIcon> = {
+  AudioLines,
+  Box,
+  Cable,
+  GitBranch,
+  Layers,
+  Mic,
+  Monitor,
+  Search,
+  Volume2,
   Activity,
   AudioWaveform,
   BarChart3,

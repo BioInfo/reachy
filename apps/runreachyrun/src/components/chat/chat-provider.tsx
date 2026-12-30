@@ -74,9 +74,9 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       console.error("Chat error:", error);
 
       // Extract meaningful error message
-      let errorText = "Sorry, I encountered an error. Please try again.";
+      let errorText = "That didn't work. Please try again.";
       if (error instanceof Error) {
-        errorText = `Error: ${error.message}`;
+        errorText = error.message;
       } else if (typeof error === "string") {
         errorText = error;
       }

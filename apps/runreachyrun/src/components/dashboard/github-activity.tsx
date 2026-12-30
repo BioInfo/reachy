@@ -103,7 +103,7 @@ export function GitHubActivity() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <SignalBadge variant="default">
-            <span className="opacity-60">git</span> activity
+            GitHub
           </SignalBadge>
           {useFallback && (
             <span className="font-mono text-xs text-[var(--text-muted)]">

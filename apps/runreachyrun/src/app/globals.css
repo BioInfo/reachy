@@ -17,7 +17,7 @@ html.dark {
   /* Text */
   --text-primary: #e8e8e8;
   --text-secondary: #a0a0a8;
-  --text-muted: #606068;
+  --text-muted: #8e8e98;
   --text-inverse: #0d0d0f;
 
   /* Accent: Signal Cyan — active, current, live data */
@@ -70,7 +70,7 @@ html.light {
   /* Text */
   --text-primary: #1a1a1f;
   --text-secondary: #4a4a52;
-  --text-muted: #8a8a92;
+  --text-muted: #65656d;
   --text-inverse: #fafafa;
 
   /* Accent: Signal Cyan — darker for light mode readability */
@@ -334,4 +334,18 @@ body::before {
   color: var(--semantic-failure);
   background: rgba(255, 107, 107, 0.1);
   border-color: rgba(255, 107, 107, 0.2);
+}
+
+/* No title or paragraph ends with one word alone on its last line. */
+h1,
+h2,
+h3,
+h4,
+button {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
 }

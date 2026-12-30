@@ -56,8 +56,7 @@ export function AboutContent() {
             </p>
             <p className="text-[var(--text-secondary)] leading-relaxed">
               I write the Run Data Run newsletter and the AIXplore technical blog, with a background in
-              genomics, computational biology, and data platforms. I build things to understand them,
-              not just to ship them.
+              genomics, computational biology, and data platforms. I build things to understand them.
             </p>
           </div>
         </div>
@@ -68,7 +67,7 @@ export function AboutContent() {
             What is runreachyrun?
           </h3>
           <p className="text-[var(--text-secondary)] leading-relaxed mb-4">
-            This site documents the journey of building with a{" "}
+            This is the build log for my{" "}
             <a
               href="https://www.pollen-robotics.com/reachy-mini/"
               target="_blank"
@@ -77,8 +76,7 @@ export function AboutContent() {
             >
               Reachy Mini Lite
             </a>
-            {" "}— a small expressive robot from Pollen Robotics. But the meta-story matters too:
-            I&apos;m building the robot, building this website, and writing the content all with{" "}
+            , a small robot from Pollen Robotics. I build the apps and this website with{" "}
             <a
               href="https://claude.ai/claude-code"
               target="_blank"
@@ -87,12 +85,9 @@ export function AboutContent() {
             >
               Claude Code
             </a>
-            {" "}as my pair programmer.
+            .
           </p>
-          <p className="text-[var(--text-secondary)] leading-relaxed">
-            The recursive collaboration between human and AI is visible throughout — from the
-            debugging sessions to the code commits to this very paragraph.
-          </p>
+          
         </Card>
 
         {/* Why build in public */}
@@ -100,9 +95,7 @@ export function AboutContent() {
           Why build in public?
         </h3>
         <p className="text-[var(--text-secondary)] leading-relaxed mb-4">
-          Because the process is often more interesting than the result. Debugging journeys,
-          architectural decisions, dead ends — that&apos;s where the real learning happens.
-          Polished tutorials hide the mess. I want to show the mess.
+          I usually find how something got built more interesting than the result. Polished tutorials hide the mess, and I want to show it.
         </p>
 
         {/* The stack */}

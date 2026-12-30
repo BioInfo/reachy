@@ -113,12 +113,12 @@ export function TimelineNode({ node, isFirst, isLast }: TimelineNodeProps) {
           </div>
 
           {/* Title */}
-          <h3 className="text-lg font-medium text-[var(--text-primary)] mb-2">
+          <h3 className="text-lg font-medium text-[var(--text-primary)] mb-2" data-copy-ok>
             {node.title}
           </h3>
 
           {/* Summary */}
-          <p className="text-[var(--text-secondary)] leading-relaxed mb-3">
+          <p className="text-[var(--text-secondary)] leading-relaxed mb-3" data-copy-ok>
             {node.summary}
           </p>
 
@@ -203,7 +203,7 @@ function ClaudeSnippetDisplay({
         </span>
         {snippet.context && (
           <span className="text-xs text-[var(--text-muted)] ml-2">
-            — {snippet.context}
+            {snippet.context}
           </span>
         )}
       </div>

@@ -32,6 +32,7 @@ interface ClaudeSession {
   codeSnippets?: CodeSnippet[];
   learnings?: string[];
   linkedFeature?: string;
+  fromDevlog?: boolean;
 }
 
 // Rich hand-curated sessions with detailed prompts and insights
@@ -42,11 +43,11 @@ const curatedSessions: ClaudeSession[] = [
     goal: "Build a companion app that remembers users across sessions",
     outcome: "success",
     summary:
-      "Created Reachy Echo from scratch — a robot companion with persistent memory, multi-model LLM backend, and proactive behaviors. The key insight: memory transforms an assistant into a relationship.",
+      "The first version of Reachy Echo. It remembers you between sessions, can switch between language models, and starts conversations by itself.",
     prompts: [
       {
         prompt: "Most robot assistants forget you exist between sessions. Build something that remembers.",
-        insight: "Claude designed a three-table SQLite schema: user_facts (persistent knowledge), conversation_sessions (summaries), daily_log (greeting tracking). Automatic fact extraction from natural conversation.",
+        insight: "Claude designed three SQLite tables: user_facts for what it knows about you, conversation_sessions for summaries, and daily_log for greetings. It picks out the facts from normal conversation.",
         code: {
           language: "python",
           code: `# Memory architecture
@@ -59,18 +60,18 @@ class MemoryManager:
         facts = self.storage.get_facts()
         recent = self.storage.get_recent_messages(10)
         return f"Known facts:\\n{facts}\\n\\nRecent:\\n{recent}"`,
-          description: "Memory-first architecture"
+          description: "The memory manager"
         }
       },
       {
         prompt: "Make it proactive — greet me in the morning, remind me to take breaks.",
-        insight: "Built a trigger-based engine with time/duration/pattern triggers and cooldown management. The robot initiates, not just responds.",
+        insight: "Claude built triggers based on time, duration and patterns, with a cooldown so the robot doesn't start talking too often.",
       },
     ],
     learnings: [
-      "Memory transforms assistants into companions — knowing someone's name changes everything",
-      "Proactive engagement needs careful rate limiting; too eager becomes annoying",
-      "LiteLLM proxy lets you hot-swap between 18+ models mid-conversation",
+      "It feels different when the robot knows your name",
+      "A robot that starts conversations gets annoying fast, so limit how often it does",
+      "With a LiteLLM proxy you can switch between 18+ models in the middle of a conversation",
     ],
     linkedFeature: "Reachy Echo",
   },
@@ -80,11 +81,11 @@ class MemoryManager:
     goal: "Add AI chat to the site with zero runtime cost",
     outcome: "success",
     summary:
-      "Built a complete RAG system: pre-computed embeddings at build time, client-side vector search, free-tier LLM. Users can ask questions about the project and get grounded answers.",
+      "The chat on this site. The embeddings are made ahead of time, the search runs in your browser, and a free-tier LLM writes the answer.",
     prompts: [
       {
         prompt: "I want users to chat with AI about the project, but I don't want ongoing costs.",
-        insight: "Claude proposed pre-computing everything. Generate embeddings locally with Nomic, store as JSON, run cosine similarity in the browser. Only the final LLM call goes to the server.",
+        insight: "Claude suggested making the embeddings locally with Nomic, storing them as JSON, and running cosine similarity in the browser. Only the last LLM call goes to the server.",
         code: {
           language: "typescript",
           code: `// Client-side vector search
@@ -100,14 +101,14 @@ const results = documents
   .map(doc => ({ doc, score: cosineSimilarity(queryEmb, doc.embedding) }))
   .sort((a, b) => b.score - a.score)
   .slice(0, 5);`,
-          description: "Zero-cost vector search in the browser"
+          description: "Vector search in the browser"
         }
       },
     ],
     learnings: [
-      "Pre-computed embeddings eliminate per-query costs entirely",
-      "768-dim Nomic embeddings give better results than smaller models",
-      "Free LLM tiers work fine for low-traffic sites — Gemini Flash Lite handles it",
+      "Embeddings made ahead of time cost nothing per question",
+      "Nomic's 768-dimension embeddings gave better results than smaller models",
+      "A free LLM tier is enough for a low-traffic site. Gemini Flash Lite handled it",
     ],
     linkedFeature: "RAG System",
   },
@@ -117,11 +118,11 @@ const results = documents
     goal: "Get apps into official Pollen store and handle first community feedback",
     outcome: "success",
     summary:
-      "Both apps accepted into the official app store. Hours later, first external PR arrived — a community member fixed a bug I'd missed. The open source loop closed.",
+      "Both apps got into the official app store. A few hours later somebody sent the first outside PR and fixed a bug I'd missed.",
     prompts: [
       {
         prompt: "The validation check is failing. What's the naming convention?",
-        insight: "Claude found the requirement: class must be ReachyMini{AppName}, not {AppName}App. Also caught the __main__ block using the old class name.",
+        insight: "Claude found the rule: the class has to be called ReachyMini{AppName}. It also caught the old class name in the __main__ block.",
         code: {
           language: "python",
           code: `# Before (failed validation)
@@ -140,9 +141,9 @@ if __name__ == "__main__":
       },
     ],
     learnings: [
-      "Official ecosystems have naming conventions — check the validator early",
-      "Building in public attracts contributors who care about quality",
-      "External bug reports often find issues you'd never hit locally",
+      "Run the app store's validator early, because it checks names",
+      "Somebody fixed a bug I'd missed a few hours after the apps went public",
+      "Other people hit bugs you never will on your own machine",
     ],
     linkedFeature: "App Store",
   },
@@ -152,11 +153,11 @@ if __name__ == "__main__":
     goal: "Get physical Reachy Mini running from scratch",
     outcome: "success",
     summary:
-      "45 minutes from 'help me get it running' to a talking robot. Debugged sim-vs-hardware daemon modes, serial port locking, and API key storage in real-time.",
+      "It took 45 minutes to get from 'help me get it running' to a talking robot. We fixed the daemon mode, a locked serial port and the API key storage.",
     prompts: [
       {
         prompt: "I built my Reachy light. Can you help me get it running?",
-        insight: "Starting with broad requests lets Claude investigate systematically — USB detection, daemon status, then targeted fixes.",
+        insight: "A broad request let Claude work through it in order: USB first, then the daemon, then the fixes.",
         code: {
           language: "bash",
           code: `# Claude's diagnostic sequence
@@ -165,12 +166,12 @@ ls /dev/tty.usb* /dev/cu.usb*
 
 ps aux | grep "reachy_mini.daemon"
 # Found running with --sim flag - that's the problem!`,
-          description: "Real-time hardware diagnostics"
+          description: "What Claude checked first"
         }
       },
       {
         prompt: "The conversation app won't accept my API key even though curl validates it.",
-        insight: "Claude traced the issue through source code: apps installed in sim mode don't carry over. The key was valid; the app needed reinstalling.",
+        insight: "Claude read the source and found that apps installed in simulation mode don't carry over. The key was fine, and the app needed reinstalling.",
       },
     ],
     codeSnippets: [
@@ -181,13 +182,13 @@ with ReachyMini(media_backend='no_media') as mini:
     mini.goto_target(antennas=[0.6, -0.6], duration=0.5)
     time.sleep(0.6)
     mini.goto_target(antennas=[-0.6, 0.6], duration=0.5)`,
-        description: "The moment the robot first moved"
+        description: "The first time it moved"
       }
     ],
     learnings: [
-      "Simulation and hardware modes are separate contexts — apps and configs don't carry over",
-      "Claude can read SDK source code to understand why something is failing",
-      "Having an AI that executes commands while explaining what it's looking for is powerful for hardware debugging",
+      "Reinstall your apps when you move from simulation to the real robot",
+      "Claude can read the SDK's source to find out why something fails",
+      "It helps a lot when the AI runs the commands and tells you what it's looking for",
     ],
     linkedFeature: "Physical Robot",
   },
@@ -197,11 +198,11 @@ with ReachyMini(media_backend='no_media') as mini:
     goal: "Publish Focus Guardian to HuggingFace Spaces",
     outcome: "success",
     summary:
-      "Discovered the Pollen Robotics ecosystem expects dashboard plugins, not standalone apps. Refactored to ReachyMiniApp pattern and learned Spaces serve as distribution points, not runtime environments.",
+      "Pollen Robotics wants apps that plug into its dashboard, so I rewrote mine as a ReachyMiniApp. People download these apps from a HuggingFace Space and run them on their own machine.",
     prompts: [
       {
         prompt: "How do I get Focus Guardian into the Pollen Robotics app store?",
-        insight: "The question revealed an architecture mismatch. Claude explained the ReachyMiniApp pattern: apps receive pre-initialized robots and respect stop_event.",
+        insight: "My app was built the wrong way for the store. Claude explained that a ReachyMiniApp is handed a robot that's already connected, and has to stop when stop_event is set.",
         code: {
           language: "python",
           code: `# Before: standalone app
@@ -216,18 +217,18 @@ class FocusGuardian(ReachyMiniApp):
         # Robot already connected by daemon
         while not stop_event.is_set():
             # Do stuff with reachy_mini`,
-          description: "Architecture paradigm shift"
+          description: "From standalone app to dashboard plugin"
         }
       },
       {
         prompt: "Deploy failed with 'No module named reachy_mini' — the SDK isn't on HuggingFace servers.",
-        insight: "Spaces for Reachy apps are static landing pages + pip install sources, not running apps. Changed sdk: gradio to sdk: static.",
+        insight: "Spaces for Reachy apps are a static page and a place to pip install from. Claude changed sdk: gradio to sdk: static.",
       },
     ],
     learnings: [
-      "Ecosystem integration often requires architectural changes, not just deployment",
-      "Dashboard plugins vs standalone apps is a fundamental paradigm difference",
-      "HuggingFace Spaces can serve as package distribution even without runtime execution",
+      "Check how the app store wants apps built before you start",
+      "A dashboard plugin and a standalone app are built differently from the start",
+      "You can use a HuggingFace Space to hand out a package without running anything on it",
     ],
     linkedFeature: "HuggingFace Integration",
   },
@@ -237,11 +238,11 @@ class FocusGuardian(ReachyMiniApp):
     goal: "Build real-time audio-reactive robot movements",
     outcome: "success",
     summary:
-      "Created DJ Reactor with 7 genre presets. Claude designed the audio pipeline architecture with FFT analysis, beat detection, and movement mapping running in parallel threads.",
+      "DJ Reactor, with 7 genre presets. Claude designed the audio pipeline, with the FFT, the beat detection and the movement in parallel threads.",
     prompts: [
       {
         prompt: "How do I process audio in real-time without blocking the robot control loop?",
-        insight: "Claude proposed buffered FFT with separate threads for audio capture, analysis, and robot commands. The pipeline prevents jitter.",
+        insight: "Claude suggested a buffered FFT with separate threads for capture, analysis and robot commands, which stops the jitter.",
         code: {
           language: "python",
           code: `# Audio pipeline architecture
@@ -262,94 +263,94 @@ class AudioAnalyzer:
 
             if bass > self.threshold:
                 self.beat_detected.set()`,
-          description: "Thread-safe audio processing"
+          description: "The audio analyzer"
         }
       },
       {
         prompt: "Make the movements feel natural, not jerky.",
-        insight: "Added movement smoothing, anticipation (move slightly before the beat), and randomization. Each genre preset defines its own movement personality.",
+        insight: "Claude smoothed the moves, started them slightly before the beat, and added some randomness. Each genre has its own style.",
       },
     ],
     learnings: [
-      "Real-time audio requires careful buffer sizing — too small misses beats, too large adds latency",
-      "Genre-specific movement presets make the same beat detection feel completely different",
-      "The antenna waggle is the secret weapon — expressive with minimal motor wear",
+      "The audio buffer takes some tuning. A small one misses beats and a large one adds lag",
+      "The same beat detection feels different with another genre's moves",
+      "Waggling the antennas is expressive and barely wears the motors",
     ],
     linkedFeature: "DJ Reactor",
   },
   {
     id: "design-system",
     date: "2025-12-21",
-    goal: "Create a unique visual identity for runreachyrun.com",
+    goal: "Give runreachyrun.com its own look",
     outcome: "success",
     summary:
-      "Developed the signal-inspired design system with dark theme, cyan/amber accents, and animated components. The 'transmission active' motif emerged from discussing how to make the site feel alive.",
+      "A dark theme with cyan and amber accents and animated signal lines.",
     prompts: [
       {
         prompt: "This site should look like nothing else. No templates, no generic patterns.",
-        insight: "Constraints that reject defaults force more creative solutions. The 'signal' concept came from brainstorming what makes robot communication feel distinct.",
+        insight: "Ruling out templates got better ideas out of Claude. The signal theme came from talking about how robots communicate.",
       },
       {
         prompt: "Dark-first. Motion with purpose. Show the work.",
-        insight: "These three principles guided every component decision. Motion only when it reveals information or guides attention.",
+        insight: "I used those three rules for every component. Animation is only there to show you information.",
       },
     ],
     learnings: [
-      "Starting with design principles before components leads to more cohesive systems",
-      "Naming things well (SignalBadge, SignalLine) helps maintain conceptual consistency",
+      "Agree on a few design rules before building components",
+      "Specific names like SignalBadge and SignalLine keep the design consistent",
     ],
     linkedFeature: "Design System",
   },
   {
     id: "timeline-architecture",
     date: "2025-12-21",
-    goal: "Build an interactive timeline that's the centerpiece of the site",
+    goal: "Build the timeline",
     outcome: "success",
     summary:
-      "Created expandable timeline nodes with filtering by type and tag, media grids, commit links, and Claude snippet display. The bidirectional linking to journal entries emerged during implementation.",
+      "Timeline entries open to show photos, commits and prompts, and you can filter them by type and tag. The links to and from the journal came up while we were building it.",
     prompts: [
       {
         prompt: "Each node should be able to show: journal excerpt, commit links, media, and Claude conversation snippets",
-        insight: "Complex data structures benefit from TypeScript interfaces defined upfront. The TimelineNode interface drove the entire implementation.",
+        insight: "We wrote the TimelineNode interface first, and the rest of the code followed from it.",
       },
     ],
     learnings: [
-      "Progressive disclosure (expand/collapse) prevents overwhelming users",
-      "Filtering should feel instant — client-side for small datasets",
-      "Linking content bidirectionally (timeline ↔ journal) creates a richer navigation experience",
+      "Keep long entries closed until somebody opens them",
+      "Filter in the browser when the list is short, because it's instant",
+      "Link the timeline and the journal both ways",
     ],
     linkedFeature: "Timeline",
   },
   {
     id: "github-integration",
     date: "2025-12-21",
-    goal: "Show live GitHub activity with graceful fallbacks",
+    goal: "Show live GitHub activity",
     outcome: "success",
     summary:
-      "Built API route with caching, rate limit awareness, and fallback data. The dashboard shows recent commits and repo stats, updating every 5 minutes.",
+      "Recent commits and repo stats, updated every 5 minutes, with saved data for when GitHub's API is down.",
     prompts: [
       {
         prompt: "GitHub API works without auth at 60 req/hr. Add fallback data for when it's unavailable.",
-        insight: "Always design for failure. The fallback data means the site never shows a broken state.",
+        insight: "The saved data fills in when the API doesn't answer.",
       },
     ],
     learnings: [
-      "Next.js API routes with revalidation are perfect for third-party API caching",
-      "Fallback data should match the real data structure exactly",
-      "Show users when data is live vs. cached (the 'live' badge)",
+      "Next.js API routes with revalidation work well for caching somebody else's API",
+      "Give the fallback data the same structure as the live data",
+      "Tell people when the data is cached",
     ],
     linkedFeature: "GitHub Activity",
   },
   {
     id: "this-page",
     date: "2025-12-21",
-    goal: "Create a dedicated page documenting Claude Code's role",
+    goal: "Make a page about Claude Code's part",
     outcome: "success",
     summary:
-      "You're looking at it. Meta, right? This page documents how Claude helped build the project, including itself.",
+      "You're looking at it.",
     learnings: [
-      "The recursive nature of AI-assisted development is worth showing, not hiding",
-      "Documenting prompts and learnings creates a knowledge base for future sessions",
+      "Keep the prompts and show them",
+      "Notes on prompts are useful in the next session",
     ],
     linkedFeature: "Claude Page",
   },
@@ -365,6 +366,7 @@ const additionalSessions: ClaudeSession[] = generatedSessions
   .filter((s) => !curatedIds.has(s.id))
   .map((s) => ({
     ...s,
+    fromDevlog: true,
     outcome: s.outcome as ClaudeSession["outcome"],
   }));
 
@@ -377,37 +379,37 @@ const tips = [
   {
     title: "Be specific about constraints",
     description:
-      "Instead of 'make it look good', say 'dark theme, no generic patterns, motion only when purposeful'. Constraints drive creativity.",
+      "Instead of 'make it look good', say 'dark theme, no generic patterns, motion only when purposeful'.",
     icon: "Target",
   },
   {
     title: "Define data structures first",
     description:
-      "TypeScript interfaces before implementation. Claude writes better code when it knows the shape of the data.",
+      "Write the TypeScript interfaces first. Claude writes better code when it knows what the data looks like.",
     icon: "Ruler",
   },
   {
-    title: "Design for failure",
+    title: "Ask about errors",
     description:
-      "Always ask about fallbacks, error states, and edge cases. Claude will implement them if you specify them.",
+      "Claude will build fallbacks, error states and edge cases if you ask for them.",
     icon: "Shield",
   },
   {
-    title: "Iterate in conversation",
+    title: "Expect a few rounds",
     description:
-      "First attempt rarely perfect. Review, request changes, refine. The dialogue is the development process.",
+      "The first attempt usually needs work. Read it and ask for changes.",
     icon: "RefreshCcw",
   },
   {
-    title: "Name things well",
+    title: "Pick specific names",
     description:
-      "Good names (SignalBadge, not Badge) help Claude maintain conceptual consistency across components.",
+      "A name like SignalBadge tells Claude more than Badge does, and it reuses the component.",
     icon: "Tag",
   },
   {
-    title: "Show, don't hide",
+    title: "Give Claude credit",
     description:
-      "Credit Claude explicitly. Document the collaboration. It's part of the honest story of how things get built.",
+      "Say which parts Claude built, and keep the prompts.",
     icon: "Eye",
   },
 ];
@@ -436,7 +438,7 @@ function CodeBlock({ snippet }: { snippet: CodeSnippet }) {
           </span>
           {snippet.description && (
             <span className="text-xs text-[var(--text-muted)]">
-              — {snippet.description}
+              {snippet.description}
             </span>
           )}
         </div>
@@ -487,7 +489,10 @@ function SessionCard({ session }: { session: ClaudeSession }) {
             <h3 className="font-medium text-[var(--text-primary)] mb-1">
               {session.goal}
             </h3>
-            <p className="text-sm text-[var(--text-secondary)]">
+            <p
+              className="text-sm text-[var(--text-secondary)]"
+              data-copy-ok={session.fromDevlog || undefined}
+            >
               {session.summary}
             </p>
           </div>
@@ -512,7 +517,7 @@ function SessionCard({ session }: { session: ClaudeSession }) {
               {session.prompts && session.prompts.length > 0 && (
                 <div>
                   <p className="text-xs font-mono text-[var(--text-muted)] mb-3">
-                    key prompts & insights
+                    prompts
                   </p>
                   <div className="space-y-4">
                     {session.prompts.map((p, i) => (
@@ -520,7 +525,7 @@ function SessionCard({ session }: { session: ClaudeSession }) {
                         key={i}
                         className="p-3 rounded-lg bg-[var(--bg-tertiary)] border-l-2 border-[var(--accent-amber)]"
                       >
-                        <p className="text-sm text-[var(--text-primary)] italic mb-2">
+                        <p className="text-sm text-[var(--text-primary)] italic mb-2" data-copy-ok>
                           "{p.prompt}"
                         </p>
                         <p className="text-xs text-[var(--text-secondary)]">
@@ -549,7 +554,8 @@ function SessionCard({ session }: { session: ClaudeSession }) {
               {session.learnings && session.learnings.length > 0 && (
                 <div>
                   <p className="text-xs font-mono text-[var(--text-muted)] mb-2">
-                    learnings
+                    what I learned
+
                   </p>
                   <ul className="space-y-1">
                     {session.learnings.map((learning, i) => (
@@ -601,14 +607,10 @@ export default function ClaudePage() {
               <h1 className="text-3xl font-mono font-bold text-[var(--text-primary)]">
                 Built with Claude Code
               </h1>
-              <SignalBadge variant="amber" pulse>
-                meta
-              </SignalBadge>
+              
             </div>
             <p className="text-lg text-[var(--text-secondary)] max-w-2xl">
-              This entire project — the robot apps, this website, even this page
-              — is built in collaboration with Claude Code. Here's how that
-              actually works.
+              I build the robot apps and this website with Claude Code. Each session has my prompts and what Claude built.
             </p>
           </motion.div>
 
@@ -635,35 +637,9 @@ export default function ClaudePage() {
               <p className="text-2xl font-mono font-bold text-[var(--semantic-success)]">
                 {stats.learnings}
               </p>
-              <p className="text-xs text-[var(--text-muted)]">learnings captured</p>
+              <p className="text-xs text-[var(--text-muted)]">lessons</p>
             </Card>
           </motion.div>
-
-          {/* The Meta Story */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className="mb-16"
-          >
-            <Card className="p-6 border-l-4 border-[var(--accent-amber)]">
-              <h2 className="text-lg font-mono font-medium text-[var(--text-primary)] mb-3">
-                The Recursive Nature of This
-              </h2>
-              <p className="text-[var(--text-secondary)] leading-relaxed mb-4">
-                Claude Code is helping build a Reachy Mini robot. It's also
-                building this website that documents building the robot. And
-                it's writing the content about both. Including this paragraph
-                explaining that very recursion.
-              </p>
-              <p className="text-[var(--text-secondary)] leading-relaxed">
-                This isn't a gimmick — it's honest documentation. AI-assisted
-                development is part of how modern software gets made. Hiding it
-                would be dishonest. Showing it might be useful to others
-                figuring out their own workflows.
-              </p>
-            </Card>
-          </motion.section>
 
           {/* Sessions */}
           <motion.section
@@ -673,7 +649,7 @@ export default function ClaudePage() {
             className="mb-16"
           >
             <h2 className="text-xl font-mono font-medium text-[var(--text-primary)] mb-6">
-              Development Sessions
+              Sessions
             </h2>
             <div className="space-y-4">
               {sessions.map((session, index) => (
@@ -700,9 +676,9 @@ export default function ClaudePage() {
           >
             <div className="flex items-center gap-3 mb-6">
               <h2 className="text-xl font-mono font-medium text-[var(--text-primary)]">
-                What I've Learned
+                Tips
               </h2>
-              <SignalBadge variant="cyan">tips</SignalBadge>
+              
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {tips.map((tip, index) => (
@@ -737,7 +713,7 @@ export default function ClaudePage() {
           >
             <SignalLine animate className="opacity-30 mb-8" />
             <p className="text-[var(--text-secondary)] mb-4">
-              Want to try Claude Code yourself?
+              Try it yourself.
             </p>
             <a
               href="https://www.anthropic.com/claude-code"

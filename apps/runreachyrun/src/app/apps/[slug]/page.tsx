@@ -161,7 +161,7 @@ export default function AppDetailPage() {
               transition={{ duration: 0.4, delay: 0.1 }}
             >
               <h2 className="text-xl font-mono font-medium text-[var(--text-primary)] mb-6">
-                See It In Action
+                Demo
               </h2>
 
               {app.demoEmbed ? (
@@ -205,7 +205,7 @@ export default function AppDetailPage() {
               ) : (
                 <Card className="p-12 text-center">
                   <p className="text-[var(--text-muted)]">
-                    Demo coming soon — check back after launch!
+                    No demo yet.
                   </p>
                 </Card>
               )}
@@ -226,12 +226,12 @@ export default function AppDetailPage() {
                   <Icon name={app.icon} size={48} strokeWidth={1.5} />
                 </div>
                 <h3 className="text-lg font-mono text-[var(--text-primary)] mb-2">
-                  Demo Coming Soon
+                  No Demo Yet
                 </h3>
                 <p className="text-[var(--text-muted)] max-w-md mx-auto">
                   {app.status === "coming-soon"
-                    ? "This app is still in the planning phase. Check back soon!"
-                    : "We're working on recording a demo. In the meantime, try running it yourself!"}
+                    ? "This app is still being planned."
+                    : "I haven't recorded a demo yet. The steps below get it running on your own robot."}
                 </p>
               </Card>
             </motion.div>
@@ -380,7 +380,7 @@ export default function AppDetailPage() {
                   </pre>
                 ) : (
                   <p className="text-[var(--text-muted)]">
-                    Configuration options coming soon.
+                    No configuration options yet.
                   </p>
                 )
               )}
@@ -401,7 +401,7 @@ export default function AppDetailPage() {
                   </div>
                 ) : (
                   <p className="text-[var(--text-muted)]">
-                    No common issues documented yet.
+                    No known problems yet.
                   </p>
                 )
               )}
@@ -409,7 +409,7 @@ export default function AppDetailPage() {
           </motion.div>
         </section>
 
-        {/* The Build Story */}
+        {/* How It Was Built */}
         {(app.claudeContributions?.length || app.learnings?.length) && (
           <section className="max-w-5xl mx-auto px-6 mb-16">
             <motion.div
@@ -419,17 +419,17 @@ export default function AppDetailPage() {
             >
               <div className="flex items-center gap-3 mb-6">
                 <h2 className="text-xl font-mono font-medium text-[var(--text-primary)]">
-                  The Build Story
+                  How It Was Built
                 </h2>
                 <SignalBadge variant="amber">claude code</SignalBadge>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Claude Contributions */}
+                {/* What Claude Did */}
                 {app.claudeContributions && app.claudeContributions.length > 0 && (
                   <div>
                     <h3 className="font-mono text-sm text-[var(--text-muted)] mb-3">
-                      Claude Contributions
+                      What Claude Did
                     </h3>
                     <div className="space-y-3">
                       {app.claudeContributions.map((contrib, i) => (
@@ -474,7 +474,7 @@ export default function AppDetailPage() {
           </section>
         )}
 
-        {/* Related Content */}
+        {/* Related */}
         {(relatedTimeline.length > 0 || relatedJournal.length > 0) && (
           <section className="max-w-5xl mx-auto px-6 mb-16">
             <motion.div
@@ -483,7 +483,7 @@ export default function AppDetailPage() {
               transition={{ duration: 0.4, delay: 0.6 }}
             >
               <h2 className="text-xl font-mono font-medium text-[var(--text-primary)] mb-6">
-                Related Content
+                Related
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

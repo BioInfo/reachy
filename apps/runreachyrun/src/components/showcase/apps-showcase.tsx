@@ -14,12 +14,12 @@ export function AppsShowcase() {
         <div>
           <div className="flex items-center gap-3 mb-2">
             <h2 className="text-2xl font-mono font-bold text-[var(--text-primary)]">
-              Apps & Demos
+              Apps
             </h2>
             <SignalBadge variant="amber">{appsData.length} apps</SignalBadge>
           </div>
           <p className="text-[var(--text-secondary)]">
-            Interactive experiments powered by Reachy Mini
+            What I&apos;ve built for Reachy Mini
           </p>
         </div>
         <Link

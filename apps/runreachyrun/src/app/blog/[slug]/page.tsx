@@ -46,7 +46,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <Nav />
 
       <main className="min-h-screen pt-24 pb-16">
-        <article className="max-w-3xl mx-auto px-6">
+        <article className="max-w-3xl mx-auto px-6" data-copy-ok>
           {/* Header */}
           <header className="mb-16">
             <Link

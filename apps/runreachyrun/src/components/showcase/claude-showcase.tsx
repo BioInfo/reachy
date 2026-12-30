@@ -21,10 +21,10 @@ interface ClaudeContribution {
 const contributions: ClaudeContribution[] = [
   {
     id: "timeline-component",
-    title: "Timeline Component Architecture",
+    title: "Timeline",
     category: "code",
     description:
-      "Designed the expandable timeline node system with filtering, media grids, and bidirectional linking to journal entries.",
+      "Entries that open to show photos and commits, with filters and links to the journal.",
     snippet: {
       language: "tsx",
       file: "timeline-node.tsx",
@@ -51,10 +51,10 @@ const contributions: ClaudeContribution[] = [
   },
   {
     id: "github-api",
-    title: "GitHub API Integration",
+    title: "GitHub Activity",
     category: "code",
     description:
-      "Built the API layer with rate limiting awareness, caching, and graceful fallbacks when the API is unavailable.",
+      "Shows recent commits, caches them, and falls back to saved data when the API is down.",
     snippet: {
       language: "typescript",
       file: "lib/github.ts",
@@ -75,10 +75,10 @@ export async function getGitHubActivity(): Promise<GitHubData> {
   },
   {
     id: "journal-markdown",
-    title: "Safe Markdown Parser",
+    title: "Markdown Parser",
     category: "debugging",
     description:
-      "Created a React-safe markdown parser that handles code blocks, lists, and blockquotes using React elements instead of raw HTML.",
+      "Turns code blocks, lists and blockquotes into React elements, with no raw HTML.",
     snippet: {
       language: "tsx",
       file: "journal/[slug]/page.tsx",
@@ -96,10 +96,10 @@ function parseMarkdown(text: string): React.ReactNode[] {
   },
   {
     id: "design-system",
-    title: "Signal-Inspired Design System",
+    title: "Look and Feel",
     category: "design",
     description:
-      "Developed the visual language: signal badges, animated lines, the cyan/amber/success color system, and dark-first approach.",
+      "The badges, the animated lines, the colors and the dark theme.",
   },
 ];
 
@@ -191,18 +191,14 @@ export function ClaudeShowcase() {
   return (
     <div>
       <div className="flex items-center gap-3 mb-6">
-        <SignalBadge variant="amber" pulse>
-          meta
-        </SignalBadge>
+        
         <h3 className="text-lg font-mono font-medium text-[var(--text-primary)]">
           Built with Claude Code
         </h3>
       </div>
 
       <p className="text-[var(--text-secondary)] leading-relaxed mb-6 max-w-2xl">
-        This site is a collaboration. Here are some examples of how Claude
-        contributed — not as a gimmick, but as honest documentation of how this
-        project gets made.
+        Some of the parts Claude Code wrote for this site.
       </p>
 
       <div className="space-y-4">
@@ -218,7 +214,7 @@ export function ClaudeShowcase() {
         >
           {showAll
             ? "show less"
-            : `show ${contributions.length - 2} more contributions`}
+            : `show ${contributions.length - 2} more`}
         </button>
       )}
     </div>

@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
-import { SignalBadge } from "@/components/ui/signal-badge";
 import { TimelineNode } from "@/components/timeline/timeline-node";
 import { TimelineFilter } from "@/components/timeline/timeline-filter";
 import { TimelineWaveform } from "@/components/ui/timeline-waveform";
@@ -61,18 +60,14 @@ export function TimelineContent({ nodes, availableTags }: TimelineContentProps) 
         transition={{ duration: 0.4 }}
         className="mb-12"
       >
-        <SignalBadge variant="cyan" pulse className="mb-4">
-          build log
-        </SignalBadge>
+        
 
         <h1 className="text-3xl md:text-4xl font-mono font-bold text-[var(--text-primary)] mb-4">
           Timeline
         </h1>
 
         <p className="text-lg text-[var(--text-secondary)] max-w-2xl">
-          Every milestone, breakthrough, and failure — documented as it happens.
-          Click on nodes to see Claude Code conversations, media, and commit
-          details.
+          The whole build, newest first. Expand an entry for photos, commits and what I asked Claude Code.
         </p>
       </motion.div>
 
@@ -152,7 +147,7 @@ export function TimelineContent({ nodes, availableTags }: TimelineContentProps) 
         className="mt-16 pt-8 border-t border-[var(--border-subtle)] text-center"
       >
         <p className="text-[var(--text-secondary)] mb-4">
-          Want the raw, unfiltered session notes?
+          My full notes are in the journal.
         </p>
         <a
           href="/journal"

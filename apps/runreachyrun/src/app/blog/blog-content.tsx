@@ -34,13 +34,13 @@ export function BlogContent({ posts }: BlogContentProps) {
             Blog
           </h1>
           <SignalBadge variant={hasPosts ? "cyan" : "amber"}>
-            {hasPosts ? `${posts.length} posts` : "coming soon"}
+            {hasPosts
+              ? `${readyPosts.length} ${readyPosts.length === 1 ? "post" : "posts"}`
+              : "coming soon"}
           </SignalBadge>
         </div>
         <p className="text-lg text-[var(--text-secondary)] max-w-2xl">
-          Long-form writing about building with Reachy Mini. Technical
-          deep-dives, lessons learned, and the occasional philosophical
-          tangent about human-robot collaboration.
+          Longer posts about building with Reachy Mini.
         </p>
       </motion.div>
 
@@ -131,7 +131,7 @@ export function BlogContent({ posts }: BlogContentProps) {
             </section>
           )}
 
-          {/* Ideas / On the Writing List */}
+          {/* Ideas */}
           {ideaPosts.length > 0 && (
             <motion.section
               initial={{ opacity: 0, y: 20 }}
@@ -141,9 +141,9 @@ export function BlogContent({ posts }: BlogContentProps) {
             >
               <div className="flex items-center gap-3 mb-6">
                 <h2 className="text-xl font-mono font-medium text-[var(--text-primary)]">
-                  On the Writing List
+                  Planned Posts
                 </h2>
-                <SignalBadge variant="default">planned</SignalBadge>
+                
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {ideaPosts.map((post, index) => (
@@ -191,19 +191,17 @@ export function BlogContent({ posts }: BlogContentProps) {
           </div>
 
           <h2 className="text-xl font-mono font-medium text-[var(--text-primary)] mb-3">
-            Posts incoming
+            No posts yet
           </h2>
           <p className="text-[var(--text-secondary)] max-w-md mx-auto mb-8">
-            Still building, learning, and collecting thoughts. The first
-            posts are brewing — check back soon or follow the journal for
-            raw updates in the meantime.
+            Until there are some, the journal has my session notes.
           </p>
 
           <Link
             href="/journal"
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--accent-cyan)] text-[var(--bg-primary)] font-mono text-sm rounded-lg hover:bg-[var(--accent-cyan-dim)] transition-colors"
           >
-            Read the journal instead &rarr;
+            Read the journal &rarr;
           </Link>
         </motion.div>
       )}
@@ -216,7 +214,7 @@ export function BlogContent({ posts }: BlogContentProps) {
         className="mt-12 text-center"
       >
         <p className="text-sm text-[var(--text-muted)]">
-          Also writing at{" "}
+          I also write about AI and data science at{" "}
           <a
             href="https://rundatarun.io"
             target="_blank"
@@ -224,8 +222,7 @@ export function BlogContent({ posts }: BlogContentProps) {
             className="text-[var(--accent-cyan)] hover:underline"
           >
             rundatarun.io
-          </a>{" "}
-          — AI, data science, and the occasional robotics crossover.
+          </a>.
         </p>
       </motion.div>
 

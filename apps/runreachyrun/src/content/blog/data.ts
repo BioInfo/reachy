@@ -11,35 +11,35 @@ export interface UpcomingPost {
 
 export const upcomingPosts: UpcomingPost[] = [
   {
-    title: "Zero-Cost RAG: AI Chat Without the Cloud Bill",
+    title: "AI Chat for $0 a Month",
     status: "idea",
-    hook: "Most RAG systems cost hundreds per month. Mine costs exactly $0.",
-    angle: "Technical deep-dive on pre-computed embeddings, client-side vector search, and free-tier LLMs",
+    hook: "Most RAG systems cost hundreds per month. Mine costs $0.",
+    angle: "Pre-computed embeddings, vector search in the browser, and a free-tier LLM",
     target: "Run Data Run",
   },
   {
-    title: "When Simulation Meets Reality",
+    title: "From Simulation to the Real Robot",
     status: "idea",
-    hook: "Everything worked perfectly in simulation. Then I connected the real robot.",
-    angle: "The gaps between MuJoCo physics and actual servo behavior - what breaks and why",
+    hook: "Everything worked in simulation. Then I connected the real robot.",
+    angle: "Where MuJoCo physics and real servos differ, what breaks and why",
   },
   {
-    title: "Making a Robot Dance: DJ Reactor Deep Dive",
+    title: "How DJ Reactor Dances",
     status: "idea",
     hook: "Real-time beat detection with 50ms latency on a $200 robot",
-    angle: "FFT analysis, movement choreography, and why antenna waggles are the secret weapon",
+    angle: "FFT analysis, the dance moves, and why the antennas do so much of the work",
   },
   {
-    title: "The Focus Guardian Experiment",
+    title: "Working Next to Focus Guardian",
     status: "idea",
     hook: "Can a robot help you focus? I built one to find out.",
-    angle: "Body-doubling technique, attention tracking, and the psychology of robot accountability partners",
+    angle: "Body doubling, attention tracking, and having a robot keep you on task",
   },
   {
     title: "Building in Public with Reachy Mini",
     status: "idea",
-    hook: "Why I'm documenting this journey and what I hope to learn",
-    angle: "The meta-story of using Claude Code to build the documentation system that documents using Claude Code",
+    hook: "Why I'm writing all this down and what I hope to learn",
+    angle: "Using Claude Code to build a website about using Claude Code",
   },
 ];
 
@@ -49,7 +49,7 @@ export const blogPosts: BlogPost[] = [
     title: "First Boot: Debugging a Robot with an AI Pair Programmer",
     date: "2025-12-20",
     summary:
-      "I built a robot and debugged it with an AI pair programmer reading source code and executing commands in real-time. Not just 'robot works' but the human-AI collaboration story.",
+      "I plugged in my new robot and asked Claude Code to help me get it running. Forty-five minutes later it was talking to me.",
     content: `
 I built my Reachy Mini Lite overnight. Woke up at 6am, plugged it in via USB, and asked Claude Code for help getting it running. Forty-five minutes later, the robot was talking back to me.
 

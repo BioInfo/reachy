@@ -15,8 +15,7 @@ export function Footer() {
               runreachyrun
             </h3>
             <p className="text-[var(--text-secondary)] text-sm leading-relaxed">
-              Documenting the journey of building a Reachy Mini Lite robot.
-              Hardware, software, and everything in between.
+              A build log for my Reachy Mini Lite robot.
             </p>
           </div>
 

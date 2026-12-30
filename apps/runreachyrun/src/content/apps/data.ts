@@ -4,9 +4,9 @@ export const appsData: AppPage[] = [
   {
     slug: "focus-guardian",
     title: "Focus Guardian",
-    tagline: "Your robot accountability partner",
+    tagline: "A robot that keeps you on task",
     description:
-      "A productivity body-double app that uses Reachy Mini as an accountability partner. The robot watches you work, notices when you get distracted, and provides gentle encouragement through expressions and movements. Based on the body-doubling technique used for ADHD focus.",
+      "Reachy sits with you while you work, notices when you get distracted, and nudges you back with small movements. It's based on body doubling, a technique people with ADHD use to focus.",
     status: "live",
     icon: "Target",
 
@@ -20,25 +20,25 @@ export const appsData: AppPage[] = [
         icon: "Eye",
         title: "Attention Tracking",
         description:
-          "Uses head pose detection to notice when you look away from your screen. Reachy responds with curious or encouraging expressions.",
+          "Tracks your head pose to notice when you look away from the screen. Reachy reacts with a curious or encouraging look.",
       },
       {
         icon: "Timer",
-        title: "Pomodoro Sessions",
+        title: "Focus Timer",
         description:
-          "Built-in focus timer with customizable work/break intervals. Reachy celebrates completed sessions with antenna wiggles.",
+          "Set your own work and break lengths. Reachy wiggles its antennas when you finish a session.",
       },
       {
         icon: "Smile",
-        title: "Expressive Feedback",
+        title: "Robot Expressions",
         description:
-          "A library of robot expressions — encouraging nods, playful tilts, celebratory antenna dances — that respond to your focus state.",
+          "Nods, tilts and antenna dances that change with how focused you are.",
       },
       {
         icon: "BarChart3",
-        title: "Session Analytics",
+        title: "Session History",
         description:
-          "Track your focus patterns over time. See when you're most productive and what breaks your concentration.",
+          "See when you focus best and what breaks your concentration.",
       },
     ],
 
@@ -47,25 +47,25 @@ export const appsData: AppPage[] = [
         step: 1,
         title: "Start a Focus Session",
         description:
-          "Launch the app and set your work duration. Reachy settles into 'focus mode' — attentive but calm.",
+          "Launch the app and set how long you want to work. Reachy settles down next to you.",
       },
       {
         step: 2,
-        title: "Work While Watched",
+        title: "Get to Work",
         description:
-          "The camera tracks your head pose. As long as you're focused, Reachy stays supportively still with occasional encouraging movements.",
+          "The camera tracks your head pose. While you're focused, Reachy mostly stays still.",
       },
       {
         step: 3,
-        title: "Get Gentle Nudges",
+        title: "Get a Nudge",
         description:
-          "Look away too long? Reachy notices and gives you a gentle reminder — a head tilt, an antenna waggle, nothing aggressive.",
+          "If you look away too long, Reachy tilts its head or waggles an antenna.",
       },
       {
         step: 4,
-        title: "Celebrate Completion",
+        title: "Take Your Break",
         description:
-          "Finish your session and Reachy celebrates with you. Take your break knowing you earned it.",
+          "Finish your session and Reachy celebrates with you.",
       },
     ],
 
@@ -120,23 +120,23 @@ CELEBRATION_INTENSITY = "medium"  # low, medium, high`,
 
     claudeContributions: [
       {
-        title: "Expression System Design",
+        title: "Expressions",
         description:
-          "Designed the mapping between focus states and robot expressions. Created a library of 12 distinct expressions with smooth transitions.",
+          "Matched focus states to robot expressions, and wrote 12 expressions with smooth transitions.",
         prompt:
           "Help me design expressions that feel supportive, not judgmental",
       },
       {
-        title: "Head Pose Integration",
+        title: "Head Pose",
         description:
-          "Integrated MediaPipe face mesh for real-time head pose estimation. Handles edge cases like partial face visibility.",
+          "Used MediaPipe face mesh to estimate head pose live, including when part of the face is hidden.",
       },
     ],
 
     learnings: [
-      "Body-doubling works even with robots — the sense of 'being watched' helps focus",
-      "Expressions need to be subtle; too much movement becomes distracting",
-      "Head pose detection is surprisingly sensitive to lighting conditions",
+      "Body doubling works with a robot too. Feeling watched helps you focus.",
+      "Small movements work best, because big ones are distracting.",
+      "Head pose detection is very sensitive to lighting.",
     ],
 
     lastUpdated: "2025-12-21",
@@ -145,9 +145,9 @@ CELEBRATION_INTENSITY = "medium"  # low, medium, high`,
   {
     slug: "dj-reactor",
     title: "DJ Reactor",
-    tagline: "Reachy reacts to your music",
+    tagline: "Reachy dances to your music",
     description:
-      "An audio-reactive experience where Reachy Mini responds to music in real-time. The robot analyzes audio frequencies, detects beats, and translates sound into synchronized movements — head bobs, antenna waggles, and LED color changes.",
+      "Play some music and Reachy dances to it. The app finds the beat and the frequencies, and turns them into head bobs, antenna waggles and LED colors.",
     status: "live",
     icon: "Music",
 
@@ -159,27 +159,27 @@ CELEBRATION_INTENSITY = "medium"  # low, medium, high`,
     features: [
       {
         icon: "AudioWaveform",
-        title: "Real-time Audio Analysis",
+        title: "Audio Analysis",
         description:
-          "Processes audio input in real-time using FFT. Separates frequencies into bass, mid, and treble bands for nuanced reactions.",
+          "Splits live audio into bass, mid and treble with an FFT.",
       },
       {
         icon: "Disc3",
         title: "Beat Detection",
         description:
-          "Identifies beats and tempo changes. Reachy bobs its head on the beat and adjusts movement intensity to the music's energy.",
+          "Finds beats and tempo changes. Reachy bobs its head on the beat and moves more when the music has more energy.",
       },
       {
         icon: "Palette",
-        title: "LED Visualization",
+        title: "LED Colors",
         description:
-          "Antenna LEDs change color based on frequency spectrum. Bass pulses red, mids glow green, highs shimmer blue.",
+          "The antenna LEDs follow the music: red for bass, green for mids, blue for highs.",
       },
       {
         icon: "Sparkles",
-        title: "Movement Library",
+        title: "Dance Moves",
         description:
-          "Pre-choreographed movement patterns that blend based on audio characteristics. From subtle vibes to full party mode.",
+          "Preset moves that blend with the music, from a small sway to full party mode.",
       },
     ],
 
@@ -188,25 +188,25 @@ CELEBRATION_INTENSITY = "medium"  # low, medium, high`,
         step: 1,
         title: "Audio Input",
         description:
-          "Feed audio from your microphone, system audio, or a direct file. The app captures a continuous audio stream.",
+          "Use your microphone, system audio or a file.",
       },
       {
         step: 2,
         title: "Frequency Analysis",
         description:
-          "FFT breaks the audio into frequency bands. Each band maps to different robot behaviors — bass to head movement, highs to antenna speed.",
+          "An FFT splits the audio into bands. Bass moves the head, and highs set the antenna speed.",
       },
       {
         step: 3,
         title: "Beat Sync",
         description:
-          "Onset detection identifies beats. The robot's movements synchronize to the rhythm, staying on beat even when you can't.",
+          "Onset detection finds the beats, and the robot stays on them even when you can't.",
       },
       {
         step: 4,
-        title: "Expressive Output",
+        title: "Movement",
         description:
-          "Head position, antenna angles, and LED colors all update in real-time. The result: a dancing robot DJ.",
+          "Head position, antenna angles and LED colors all update live.",
       },
     ],
 
@@ -262,22 +262,22 @@ BEAT_SYNC = True`,
 
     claudeContributions: [
       {
-        title: "Audio Pipeline Architecture",
+        title: "Audio Pipeline",
         description:
-          "Designed the real-time audio processing pipeline with buffering, FFT analysis, and movement generation running in parallel threads.",
+          "Designed the audio pipeline, with buffering, FFT analysis and movement in parallel threads.",
         prompt: "How do I process audio in real-time without blocking the robot control loop?",
       },
       {
-        title: "Movement Choreography",
+        title: "Smooth Movement",
         description:
-          "Created parametric movement functions that blend smoothly based on audio intensity. Prevents jerky transitions between states.",
+          "Wrote movement functions that blend with the audio, so the robot doesn't jerk from one move to the next.",
       },
     ],
 
     learnings: [
-      "Real-time audio requires careful buffer management — too small and you miss beats, too large and you add latency",
-      "Robots dancing is surprisingly delightful, even with limited degrees of freedom",
-      "The antenna waggle is the secret weapon — it's expressive with minimal motor wear",
+      "The audio buffer size takes some tuning. A small one misses beats and a large one makes the robot lag.",
+      "A dancing robot is a lot of fun, even one with only a few joints.",
+      "Waggling the antennas is expressive and barely wears the motors.",
     ],
 
     lastUpdated: "2025-12-20",
@@ -288,7 +288,7 @@ BEAT_SYNC = True`,
     title: "Hey, Reachy",
     tagline: "Say hi, and the robot talks back",
     description:
-      "A voice companion for Reachy Mini. Wake it with a word, talk, and it answers out loud from its own speaker, with a calm nod while it speaks. The robot's reaction is the product; the language model behind it is a pluggable, swappable engine.",
+      "A voice companion for Reachy Mini. Wake it with a word, talk, and it answers out loud from its own speaker, nodding while it speaks. You can use whichever language model you like.",
     status: "live",
     icon: "AudioLines",
 
@@ -300,27 +300,27 @@ BEAT_SYNC = True`,
     features: [
       {
         icon: "Mic",
-        title: "Keyless wake word",
+        title: "Wake word",
         description:
-          "An open-source wake word (openWakeWord) wakes the robot. No cloud, no account, no API key to start listening.",
+          "openWakeWord is open source and runs on your machine, so the wake word needs no account or API key.",
       },
       {
         icon: "Cpu",
-        title: "Pluggable brain",
+        title: "Bring your own model",
         description:
-          "Conversation runs through one interface. Point it at any OpenAI-compatible model, or wire in your own agent. Swap the engine anytime.",
+          "Point it at any OpenAI-compatible model, or wire in your own agent.",
       },
       {
         icon: "Volume2",
         title: "Speaks from the robot",
         description:
-          "Replies come out of Reachy's own speaker in a natural voice, and it keeps listening so you can go back and forth without re-waking it.",
+          "Replies come out of Reachy's speaker, and it keeps listening so you can go back and forth without waking it again.",
       },
       {
         icon: "Bot",
-        title: "Calm by design",
+        title: "Small movements",
         description:
-          "A small, slow head-nod while it speaks, antennas pinned, a level pose the rest of the time. Present, not fidgety.",
+          "It nods slowly while it speaks and holds a level pose the rest of the time, with the antennas pinned.",
       },
     ],
 
@@ -329,25 +329,25 @@ BEAT_SYNC = True`,
         step: 1,
         title: "Wake",
         description:
-          "Say the wake word. Reachy wakes and starts listening — keyless, on-device, no account.",
+          "Say the wake word, and Reachy starts listening.",
       },
       {
         step: 2,
-        title: "Listen + transcribe",
+        title: "Listen",
         description:
-          "Voice-activity detection captures your words and stops on silence, then transcribes through an OpenAI-compatible endpoint.",
+          "It records until you stop talking, then transcribes through an OpenAI-compatible endpoint.",
       },
       {
         step: 3,
-        title: "Think + speak",
+        title: "Answer",
         description:
-          "A pluggable brain writes a short, spoken-style reply, and text-to-speech plays it from the robot's speaker.",
+          "The model writes a short reply, and text-to-speech plays it from the robot's speaker.",
       },
       {
         step: 4,
-        title: "React + continue",
+        title: "Keep going",
         description:
-          "A gentle nod while it talks, then it keeps listening for a few seconds so a back-and-forth needs no re-wake.",
+          "It keeps listening for a few seconds after it replies, so you don't have to wake it again.",
       },
     ],
 
@@ -389,26 +389,26 @@ HEY_REACHY_VOICE=1                   # 0 to run mute`,
       {
         title: "Shared voice layer",
         description:
-          "Built shared/voice — wake, VAD, STT, TTS, the robot audio link, and a VoiceLoop that conducts a turn — so the app stays thin and the pieces are reusable across apps.",
+          "Built shared/voice, which has the wake word, VAD, STT, TTS, the robot audio link, and a VoiceLoop that runs a turn. Other apps can use it too.",
         prompt:
           "Design a voice loop where the robot speaks from its own speaker and keeps the conversation going without re-waking.",
       },
       {
-        title: "Pluggable brain seam",
+        title: "Model interface",
         description:
-          "One Brain interface (respond(text, history) -> Reply) with a LiteLLM brain for any OpenAI-compatible endpoint and a CommandBrain for wiring in an agent. The engine swaps without touching the app.",
+          "One Brain interface (respond(text, history) -> Reply) with a LiteLLM brain for any OpenAI-compatible endpoint and a CommandBrain for wiring in an agent. You can change the model without touching the app.",
       },
       {
-        title: "Calm motion tuning",
+        title: "Movement while speaking",
         description:
-          "Reduced the robot to a small, slow head-nod while speaking with antennas pinned (the self-collision risk), holding a level pose otherwise. Present without fidgeting.",
+          "Cut the movement to a small, slow nod while speaking, and a level pose otherwise. The antennas stay pinned because they can hit the robot.",
       },
     ],
 
     learnings: [
-      "For a voice loop, latency beats raw model intelligence — a reply under a second feels alive; a smarter one that takes three feels broken.",
-      "Keeping the speaker stream open across utterances was the fix for audio falling back to the laptop — closing it after each reply released the robot's audio device.",
-      "Stage directions are a voice trap: the model emitting *tilts head* gets read aloud by TTS, so the persona forbids them and the app strips them before speaking.",
+      "I'd pick a fast model over a smart one for voice. If a reply takes three seconds, the robot feels broken.",
+      "Audio kept falling back to the laptop because closing the speaker stream after each reply released the robot's audio device. Keeping the stream open fixed it.",
+      "If the model writes *tilts head*, the robot reads it out loud. The prompt forbids stage directions, and the app strips any that get through.",
     ],
 
     lastUpdated: "2026-06-13",

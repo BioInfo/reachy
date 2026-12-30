@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
-import { SignalBadge } from "@/components/ui/signal-badge";
 import { Card } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
 
@@ -79,7 +78,7 @@ export default function GettingStartedPage() {
         <>
           <p>
             Connect Reachy Mini Lite to your computer via USB-C. The robot should
-            power on automatically — you&apos;ll see the antenna LEDs light up.
+            power on by itself, and you&apos;ll see the antenna LEDs light up.
           </p>
           <p className="mt-2">
             <strong className="text-[var(--text-primary)]">Reachy Mini (Full):</strong>{" "}
@@ -110,8 +109,7 @@ pip install reachy-mini`}
       content: (
         <>
           <p className="mb-3">
-            The daemon is the bridge between your code and the robot. Start it in a
-            terminal and leave it running:
+            The daemon is the program that talks to the robot. Start it in a terminal and leave it running:
           </p>
           <CodeBlock title="terminal">
 {`# Real robot (default)
@@ -170,7 +168,7 @@ with ReachyMini() as mini:
           </CodeBlock>
           <p className="mt-3">
             Run it with <code className="px-1.5 py-0.5 bg-[var(--bg-tertiary)] rounded text-[var(--accent-cyan)] font-mono text-xs">python hello_reachy.py</code>.
-            Your robot should wave its antennas and nod!
+            Your robot should wave its antennas and nod.
           </p>
         </>
       ),
@@ -193,7 +191,7 @@ pip install "dj_reactor @ git+https://huggingface.co/spaces/RyeCatcher/dj_reacto
           </CodeBlock>
           <p className="mt-3">
             Restart the daemon, then visit the dashboard. Your app appears in the
-            Apps tab — click to launch!
+            Apps tab. Click it to launch.
           </p>
         </>
       ),
@@ -204,7 +202,7 @@ pip install "dj_reactor @ git+https://huggingface.co/spaces/RyeCatcher/dj_reacto
       content: (
         <>
           <p className="mb-3">
-            Ready to create your own app? Use the official template:
+            Start from the official template:
           </p>
           <CodeBlock title="terminal">
 {`git clone https://github.com/pollen-robotics/reachy_mini_app_example
@@ -216,7 +214,7 @@ pip install -e .`}
             <Link href="/apps" className="text-[var(--accent-cyan)] hover:underline">
               Apps page
             </Link>{" "}
-            for examples of what&apos;s possible.
+            for examples.
           </p>
         </>
       ),
@@ -264,17 +262,14 @@ pip install -e .`}
             transition={{ duration: 0.4 }}
             className="mb-12"
           >
-            <SignalBadge variant="cyan" pulse className="mb-4">
-              quickstart
-            </SignalBadge>
+            
 
             <h1 className="text-3xl md:text-4xl font-mono font-bold text-[var(--text-primary)] mb-4">
               Getting Started
             </h1>
 
             <p className="text-lg text-[var(--text-secondary)] max-w-2xl">
-              From unboxing to your first robot movement in under 10 minutes. This
-              guide covers setup, the SDK basics, and installing your first app.
+              Set up a Reachy Mini, make it move, and install an app. You can get to the first movement in under 10 minutes.
             </p>
           </motion.div>
 
@@ -360,7 +355,7 @@ pip install -e .`}
               <h2 className="text-xl font-mono font-medium text-[var(--text-primary)]">
                 Troubleshooting
               </h2>
-              <SignalBadge variant="amber">common issues</SignalBadge>
+              
             </div>
             <Card className="divide-y divide-[var(--border-subtle)]">
               {troubleshooting.map((item, index) => (
@@ -393,11 +388,10 @@ pip install -e .`}
                     <Icon name="Layers" size={24} strokeWidth={1.5} />
                   </div>
                   <h3 className="font-medium text-[var(--text-primary)] mb-2">
-                    Explore Apps
+                    Apps
                   </h3>
                   <p className="text-sm text-[var(--text-secondary)]">
-                    See what others have built — Focus Guardian, DJ Reactor, and
-                    more.
+                    Focus Guardian, DJ Reactor and Hey, Reachy.
                   </p>
                 </Card>
               </Link>
@@ -410,7 +404,7 @@ pip install -e .`}
                     Build Timeline
                   </h3>
                   <p className="text-sm text-[var(--text-secondary)]">
-                    Follow the journey from unboxing to working apps.
+                    The whole build, in date order.
                   </p>
                 </Card>
               </Link>
@@ -423,7 +417,7 @@ pip install -e .`}
                     Claude Sessions
                   </h3>
                   <p className="text-sm text-[var(--text-secondary)]">
-                    See how Claude Code helped debug and build features.
+                    What I built and fixed with Claude Code.
                   </p>
                 </Card>
               </Link>
@@ -438,7 +432,7 @@ pip install -e .`}
             className="text-center py-12 border-t border-[var(--border-subtle)]"
           >
             <p className="text-[var(--text-secondary)] mb-4">
-              Need more help? Check the official resources:
+              More from Pollen Robotics:
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a

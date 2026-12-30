@@ -61,12 +61,12 @@ export function JournalCard({ entry, index = 0 }: JournalCardProps) {
           </div>
 
           {/* Title */}
-          <h3 className="text-lg font-medium text-[var(--text-primary)] mb-2 group-hover:text-[var(--accent-cyan)] transition-colors">
+          <h3 className="text-lg font-medium text-[var(--text-primary)] mb-2 group-hover:text-[var(--accent-cyan)] transition-colors" data-copy-ok>
             {entry.title}
           </h3>
 
           {/* Summary */}
-          <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-4 line-clamp-2">
+          <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-4 line-clamp-2" data-copy-ok>
             {entry.summary}
           </p>
 

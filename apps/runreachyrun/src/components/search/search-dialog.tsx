@@ -300,7 +300,7 @@ export function SearchDialog({
                   onKeyDown={handleKeyDown}
                   placeholder={
                     isLoadingEmbeddings
-                      ? "Loading semantic search..."
+                      ? "Loading search..."
                       : "Search timeline, journal, apps, and more..."
                   }
                   className="flex-1 bg-transparent text-[var(--text-primary)] placeholder:text-[var(--text-muted)] outline-none font-mono text-sm"
@@ -399,7 +399,7 @@ export function SearchDialog({
                     </div>
                     {embeddingsData && (
                       <p className="mt-4 text-[10px] text-[var(--accent-cyan)]">
-                        Semantic search enabled — understands meaning, not just keywords
+                        Also finds related words
                       </p>
                     )}
                   </div>

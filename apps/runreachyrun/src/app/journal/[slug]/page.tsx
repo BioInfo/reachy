@@ -45,11 +45,11 @@ export async function generateMetadata({
   const entry = await getJournalEntryBySlug(slug);
 
   if (!entry) {
-    return { title: "Entry Not Found — runreachyrun" };
+    return { title: "Entry not found | runreachyrun" };
   }
 
   return {
-    title: `${entry.title} — runreachyrun`,
+    title: `${entry.title} | runreachyrun`,
     description: entry.summary,
   };
 }
@@ -103,7 +103,7 @@ export default async function JournalEntryPage({
           </Link>
 
           {/* Header */}
-          <header className="mb-12">
+          <header className="mb-12" data-copy-ok>
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <span className="font-mono text-sm text-[var(--text-muted)]">
                 {formattedDate}
@@ -142,7 +142,7 @@ export default async function JournalEntryPage({
           </header>
 
           {/* Content - uses React elements, safe rendering */}
-          <div className="prose-custom">
+          <div className="prose-custom" data-copy-ok>
             <MarkdownRenderer content={entry.content} />
           </div>
 
