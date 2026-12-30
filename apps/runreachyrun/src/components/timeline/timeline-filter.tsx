@@ -70,7 +70,7 @@ export function TimelineFilter({
             whileTap={{ scale: 0.98 }}
           >
             {typeLabels[type]}
-            <span className="ml-1.5 opacity-60">{counts[type]}</span>
+            <span className="ml-1.5">{counts[type]}</span>
           </motion.button>
         ))}
       </div>

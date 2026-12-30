@@ -6,6 +6,7 @@ import { ResetCookieButton } from "./reset-button";
 export const metadata: Metadata = {
   title: "Privacy & Cookies | runreachyrun",
   description: "Privacy policy and cookie information for runreachyrun.com",
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {

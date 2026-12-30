@@ -16,7 +16,7 @@ Reachy Mini apps are Python packages that:
 - A landing page explaining what the app does
 - A pip-installable package (`pip install git+https://huggingface.co/spaces/username/app`)
 
-The actual app runs **locally** on your machine where the Reachy Mini robot/simulator is connected. Use `sdk: static` in the README frontmatter — not `sdk: gradio`.
+The actual app runs **locally** on your machine where the Reachy Mini robot/simulator is connected. Use `sdk: static` in the README frontmatter, not `sdk: gradio`.
 
 ---
 

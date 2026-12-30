@@ -89,17 +89,17 @@ dry start.
 
 Hey, Reachy is built on a small shared layer reused across this project's apps:
 
-- `shared/voice/` — wake, VAD, STT, TTS, the robot audio link, and the `VoiceLoop`
+- `shared/voice/`: wake, VAD, STT, TTS, the robot audio link, and the `VoiceLoop`
   that conducts a turn.
-- `shared/brain/` — the pluggable brain (`LiteLLMBrain`, `CommandBrain`).
-- `shared/app/` — the FastAPI status server and config helpers.
+- `shared/brain/`: the pluggable brain (`LiteLLMBrain`, `CommandBrain`).
+- `shared/app/`: the FastAPI status server and config helpers.
 
 The app itself is thin: a config, a conversation manager, and an orchestrator that
 owns robot motion on one thread while the voice loop runs on another.
 
 ## Safety
 
-Conservative motion by design. While speaking it does a small, slow head-nod with the
+It moves little and slowly. While speaking it does a small, slow head-nod with the
 antennas pinned (the antennas are the self-collision risk). It holds a calm neutral
 pose the rest of the time. Motion needs the 7V-5A supply; on USB alone the app runs
 but the robot will not move.

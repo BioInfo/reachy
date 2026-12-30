@@ -5,7 +5,6 @@ import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { SignalBadge } from "@/components/ui/signal-badge";
 import { SocialShare } from "@/components/ui/social-share";
-import { GiscusComments } from "@/components/blog/giscus-comments";
 import { BlogRenderer } from "@/components/blog/blog-renderer";
 import { RelatedContent } from "@/components/ui/related-content";
 import { getPostBySlug, getAllSlugs } from "@/content/blog/data";
@@ -153,8 +152,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             className="mt-16 pt-12 border-t border-[var(--border-subtle)]"
           />
 
-          {/* Comments */}
-          <GiscusComments className="mt-16 pt-12 border-t border-[var(--border-subtle)]" />
+          {/* Comments: put GiscusComments back here once the giscus app is installed on the repo.
+              Without it, visitors see an error box. */}
 
           {/* Footer */}
           <footer className="mt-16 pt-8 border-t border-[var(--border-subtle)]">
